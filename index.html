@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Map · AlgoCore</title>
+  <style>
+    :root{color-scheme:light;--ink:#172f2b;--muted:#546560;--teal:#007568;--line:#dce4db;--paper:#f7f8f2;--serif:Cambria,Georgia,'Times New Roman',serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Segoe UI',system-ui,sans-serif}
+    button,select{font:inherit;color:inherit}
+    button,summary,select{cursor:pointer}
+    [hidden]{display:none!important}
+    :focus-visible{outline:2px solid #007568;outline-offset:4px}
+    .wrap{width:min(1512px,100%);margin:auto;padding-inline:clamp(16px,4vw,64px)}
+    .top{background:#fffefa;border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
+    .brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-weight:750;font-size:17px;letter-spacing:-.035em;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#113d36;color:#cefbde;font-size:16px}
+    .top-label{padding-left:14px;border-left:1px solid var(--line);color:var(--muted);font-size:13px}
+    .top select{margin-left:auto;max-width:48%;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 9px}
+    main.wrap{padding-top:clamp(26px,4vw,60px);padding-bottom:36px}
+    .intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:29px}
+    .eyebrow{margin:0 0 9px;color:var(--teal);font-size:12px;letter-spacing:.105em;font-weight:750;text-transform:uppercase}
+    h1{font:500 clamp(40px,5.1vw,76px)/1.09 var(--serif);letter-spacing:-.045em;margin:0;text-wrap:balance}
+    .description{margin:12px 0 0;color:var(--muted);font-size:clamp(14px,1.3vw,17px)}
+    .modes{flex:none;display:flex;gap:4px;padding:4px;background:#eaf0e8;border:1px solid #e1e7de;border-radius:11px}
+    .modes button{border:0;background:transparent;font-size:13px;font-weight:650;padding:7px 12px;border-radius:7px;white-space:nowrap;min-height:36px}
+    .modes button[aria-pressed="true"]{background:#fff;color:#125346;box-shadow:0 1px 3px #153e2d17}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(292px,325px);gap:18px;align-items:start}
+    .board,.detail,.reading{min-width:0;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 6px 18px #20382b08}
+    .board{overflow:hidden}
+    .board-head,.board-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 20px;color:var(--muted);font-size:13px}
+    .board-head{border-bottom:1px solid var(--line);min-height:51px}
+    .board-head h2{font-size:14px;color:var(--ink);margin:0;font-weight:720}
+    .board-foot{border-top:1px solid var(--line);min-height:51px}
+    .board-foot p{margin:0}
+    .board-actions{display:flex;flex-wrap:wrap;gap:7px}
+    .plain{background:white;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:650;white-space:nowrap}
+    .plain:hover{background:#f2f7f1}
+    .map{position:relative;height:var(--map-height,500px);background:radial-gradient(circle at 50% 50%,#f7fcf5a0,transparent 55%),radial-gradient(#b9cbb6 0.85px,transparent 1px) 1px 1px/17px 17px,#fcfdf8}
+    .connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .map button{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;text-align:center}
+    .map-root{z-index:2;width:clamp(102px,12.2vw,170px);min-height:112px;padding:12px 9px;border:1px solid #143d35;border-radius:21px;background:#113b34;color:#f6fff8;box-shadow:0 0 0 6px #dfeee2,0 9px 25px #183f3b35}
+    .map-root:hover{background:#19483f}
+    .map-root small{display:block;color:#b7e4ce;font-size:10px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+    .map-root strong{display:block;margin-top:5px;font:500 clamp(17px,2vw,27px)/1.17 var(--serif);overflow-wrap:anywhere}
+    .node{z-index:1;width:17%;min-height:42px;border:1px solid var(--edge);background:var(--tint);border-radius:10px;padding:5px 5px;color:var(--dark);font-size:clamp(11px,1.08vw,14px);font-weight:730;line-height:1.18;overflow-wrap:anywhere}
+    .node::before{content:'';display:inline-block;width:7px;height:7px;margin-inline-end:5px;vertical-align:.1em;border-radius:50%;background:var(--accent)}
+    .node:hover,.leaf:hover,.node[aria-current="true"],.leaf[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--edge)}
+    .leaf{width:16%;min-height:34px;border:1px solid var(--edge);border-radius:8px;padding:4px 5px;background:#fff;color:var(--dark);font-size:clamp(10.5px,1vw,12.5px);font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+    .detail{overflow:hidden;min-height:455px}
+    .detail-head{padding:19px 21px 15px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:680}
+    .detail-body{padding:23px 21px 25px}
+    .branch-name{display:inline-block;margin:0 0 11px;padding:3px 8px;color:var(--dark,var(--teal));background:var(--tint,#e7f5eb);border-radius:6px;font-size:12px;font-weight:700}
+    .detail h2,.reading h2{font:500 29px/1.16 var(--serif);letter-spacing:-.028em;margin:0 0 13px;text-wrap:balance}
+    .topic h3{font-size:16px;margin:0 0 9px}
+    .topic p,.topic ul{margin:0 0 13px}
+    .topic ul{padding-left:20px}
+    .topic>.topic-body>:last-child{margin-bottom:0}
+    .subtopics{display:flex;flex-wrap:wrap;gap:7px;margin-top:23px;padding-top:15px;border-top:1px solid var(--line)}
+    .subtopics p{width:100%;margin:0 0 3px;font-size:12px;font-weight:700;color:var(--muted)}
+    .subtopics button{min-height:34px;white-space:normal;text-align:left}
+    code{font:0.89em/1.5 'Cascadia Mono',Consolas,monospace;padding:1px 4px;border-radius:4px;background:#edf3ed;color:#124a40}
+    pre{border-radius:9px;padding:13px 12px;background:#17382f;color:#ebf7ec;white-space:pre-wrap;overflow-wrap:anywhere;margin:13px 0}
+    pre code{background:transparent;color:inherit;padding:0}
+    details{margin-top:14px;border:1px solid #d6e7da;border-radius:8px;background:#f1f7ef;padding:6px 10px}
+    details summary{min-height:32px;padding:4px 0;font-weight:700;color:#135748}
+    details .answer{padding:3px 0 6px;margin:0}
+    .reading{max-width:860px;margin-inline:auto;padding:clamp(21px,4vw,44px)}
+    .reading > section + section{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
+    .reading .topic+.topic{margin-top:19px}
+    .error{padding:20px;background:#fff0e9;border-radius:10px}
+    @media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr)}.detail{min-height:0}.map-root{width:clamp(116px,20vw,172px)}}
+    @media(max-width:640px){
+      .top .wrap{min-height:54px}.intro{align-items:start;flex-direction:column;gap:15px;margin-bottom:18px}
+      .board-head,.board-foot{padding-inline:12px}.board-foot{flex-wrap:wrap}
+      .map-root{width:min(49%,174px);min-height:76px}.map-root strong{font-size:21px}
+      .node{width:42%;min-height:44px;font-size:12px}.leaf{display:none}
+      .detail-body,.detail-head{padding-inline:16px}.subtopics button,.modes button{min-height:44px}
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" id="home" href="./" aria-label="AlgoCore Study Map, trang đầu"><span class="brand-mark" aria-hidden="true">A</span>AlgoCore</a>
+    <span class="top-label">Study Map</span>
+    <select id="lessons" aria-label="Chọn buổi học" hidden></select>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow" id="lesson-number"></p><h1 id="title">Study Map</h1><p class="description" id="description"></p></div>
+      <div class="modes" aria-label="Chế độ xem" role="group">
+        <button id="show-map" type="button" aria-pressed="true">Sơ đồ</button>
+        <button id="show-reading" type="button" aria-pressed="false">Đọc toàn bài</button>
+      </div>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div id="workspace" class="workspace">
+      <section class="board" aria-labelledby="map-heading">
+        <div class="board-head"><h2 id="map-heading">Bản đồ buổi học</h2><span id="branch-count"></span></div>
+        <div class="map" id="map"><canvas class="connections" aria-hidden="true"></canvas></div>
+        <div class="board-foot">
+          <p>Chọn một nhánh để xem lại nội dung.</p>
+          <div class="board-actions">
+            <button class="plain" id="copy-link" type="button" hidden>Sao chép link buổi học</button>
+            <button class="plain" id="reset" type="button">Về chủ đề</button>
+          </div>
+        </div>
+      </section>
+      <aside class="detail" aria-label="Nội dung nhánh đã chọn">
+        <div class="detail-head">Nội dung ôn tập</div>
+        <div class="detail-body" id="detail" aria-live="polite"></div>
+      </aside>
+    </div>
+    <article class="reading" id="reading" aria-label="Toàn bộ nội dung ôn tập" hidden></article>
+  </main>
+  <script id="lesson-data" type="application/json">{}</script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const map = byId('map');
+    const detail = byId('detail');
+    const reading = byId('reading');
+    const lessonPicker = byId('lessons');
+    const canvas = map.querySelector('canvas');
+    const palettes = [
+      ['#148371','#a5d8ca','#e4f5ee','#12564b'],
+      ['#a76b15','#eacb90','#fff3d9','#795014'],
+      ['#b85f46','#f2c4b5','#fdefe9','#883e31'],
+      ['#6654a7','#d0c3ed','#f1ebfb','#503d8a'],
+      ['#2a74a7','#b1d7ee','#e8f5ff','#20577d']
+    ];
+    const compact = matchMedia('(max-width: 640px)');
+    const compactPage = matchMedia('(max-width: 1120px)');
+    const published = JSON.parse(byId('lesson-data').textContent);
+    let lesson;
+    let root;
+    let nodes = [];
+    let active = null;
+
+    function element(tag, className, value) {
+      const item = document.createElement(tag);
+      if (className) item.className = className;
+      if (value !== undefined) item.textContent = value;
+      return item;
+    }
+
+    function button(className, value, onClick) {
+      const item = element('button', className, value);
+      item.type = 'button';
+      item.addEventListener('click', onClick);
+      return item;
+    }
+
+    function theme(item, colors) {
+      ['accent','edge','tint','dark'].forEach((name, index) => item.style.setProperty(`--${name}`, colors[index]));
+    }
+
+    // Mẫu này dùng # cho tên bài, ## cho nhánh và ### cho chủ đề nhỏ.
+    function parse(markdown) {
+      const result = { title:'', summary:[], branches:[] };
+      let branch;
+      let topic;
+      let inCode = false;
+      for (const line of markdown.split(/\r?\n/)) {
+        const heading = /^(#{1,3})\s+(.+)$/.exec(line);
+        if (line.startsWith('```')) inCode = !inCode;
+        if (heading && !inCode) {
+          const [, level, title] = heading;
+          if (level === '#') result.title = title;
+          if (level === '##') {
+            branch = {title, lines:[], topics:[], colors:palettes[result.branches.length % palettes.length]};
+            result.branches.push(branch);
+            topic = undefined;
+          }
+          if (level === '###' && branch) {
+            topic = {title, lines:[]};
+            branch.topics.push(topic);
+          }
+          continue;
+        }
+        (topic?.lines ?? branch?.lines ?? result.summary).push(line);
+      }
+      return result;
+    }
+
+    function inline(target, value) {
+      value.split(/(`[^`]+`)/g).forEach(part => {
+        target.append(part.startsWith('`') && part.endsWith('`') ? element('code', '', part.slice(1,-1)) : document.createTextNode(part));
+      });
+    }
+
+    // Một tập con Markdown có chủ đích. Tạo DOM bằng text node để nội dung .md không chèn HTML vào trang.
+    function blocks(lines) {
+      const body = element('div','topic-body');
+      let list;
+      let code;
+      let answer;
+      let paragraph;
+      for (const line of lines) {
+        if (line.startsWith('```')) {
+          if (code) code = undefined;
+          else {
+            code = element('code');
+            const pre = element('pre');
+            pre.append(code);
+            body.append(pre);
+          }
+          paragraph = list = answer = undefined;
+          continue;
+        }
+        if (code) {
+          code.append((code.childNodes.length ? '\n' : '') + line);
+          continue;
+        }
+        if (!line.startsWith('- ')) list = undefined;
+        if (!line.startsWith('> ')) answer = undefined;
+        if (!line.trim() || list || answer || /^(?:-|>) /.test(line)) paragraph = undefined;
+        if (line.startsWith('- ')) {
+          if (!list) { list = element('ul'); body.append(list); }
+          const item = element('li');
+          inline(item, line.slice(2));
+          list.append(item);
+        } else if (line.startsWith('> ')) {
+          if (!answer) {
+            const disclosure = element('details');
+            answer = element('p','answer');
+            disclosure.append(element('summary','','Xem đáp án'), answer);
+            body.append(disclosure);
+          } else answer.append(' ');
+          inline(answer, line.slice(2));
+        } else if (line.trim()) {
+          if (!paragraph) { paragraph = element('p'); body.append(paragraph); }
+          else paragraph.append(' ');
+          inline(paragraph, line.trim());
+        }
+      }
+      return body;
+    }
+
+    function place(item, x, y) {
+      item.style.setProperty('--x', `${x}%`);
+      item.style.setProperty('--y', `${y}px`);
+    }
+
+    function layout() {
+      const isCompact = compact.matches;
+      const left = nodes.filter((_, index) => isCompact ? index % 2 === 0 : index < Math.ceil(nodes.length / 2));
+      const right = nodes.filter(item => !left.includes(item));
+      const rows = Math.max(left.length,right.length);
+      const topics = Math.max(...nodes.map(node => node.leaves.length),0);
+      const height = isCompact ? Math.max(300, 165 + rows*61) : Math.max(500, 52 + rows*Math.max(116,topics*37+20));
+      map.style.setProperty('--map-height', `${height}px`);
+      place(root, 50, isCompact ? 63 : height/2);
+      for (const [side, group] of [[-1,left],[1,right]]) {
+        group.forEach((item,index) => {
+          item.side = side;
+          const y = isCompact ? 146 + index*61 : 26 + (index+.5)*(height-52)/group.length;
+          place(item.node, 50 + side*(isCompact ? 24 : 20.5), y);
+          item.leaves.forEach((leaf, i) => place(leaf, 50 + side*(39 + (i%2)*.65), y + (i-(item.leaves.length-1)/2)*37));
+        });
+      }
+      draw();
+    }
+
+    function draw() {
+      if (!root || !map.clientWidth) return;
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      const rect = map.getBoundingClientRect();
+      canvas.width = Math.round(rect.width*scale);
+      canvas.height = Math.round(rect.height*scale);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale,scale);
+      ctx.lineCap = 'round';
+      const edge = (item, side) => {
+        const box = item.getBoundingClientRect();
+        return [box.left - rect.left + box.width*(side+1)/2, box.top - rect.top + box.height/2];
+      };
+      function path([x1,y1],[x2,y2],color,width) {
+        const mid = (x1+x2)/2;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(x1,y1);
+        ctx.bezierCurveTo(mid,y1,mid,y2,x2,y2);
+        ctx.stroke();
+      }
+      nodes.forEach(({node,leaves,branch,side}, index) => {
+        const selected = active?.branch === index;
+        const width = selected ? 4.7 : 3.4;
+        if (compact.matches) {
+          const [x,y] = edge(node,-side);
+          const rootBottom = root.getBoundingClientRect().bottom-rect.top;
+          const spine = rect.width/2 + side*(2 + Math.floor(index/2)*1.6);
+          ctx.strokeStyle = branch.colors[0];
+          ctx.lineWidth = width/1.6;
+          ctx.beginPath();
+          ctx.moveTo(spine,rootBottom);
+          ctx.lineTo(spine,y-10);
+          ctx.quadraticCurveTo(spine,y,x,y);
+          ctx.stroke();
+        } else {
+          path(edge(root,side),edge(node,-side),branch.colors[0],width);
+          leaves.forEach((leaf,i) => path(edge(node,side),edge(leaf,-side),branch.colors[0],selected && active?.topic === i ? 2.5 : 1.2));
+        }
+      });
+    }
+
+    function showSelection(branchIndex, topicIndex, scroll = false) {
+      active = branchIndex === null ? null : {branch:branchIndex, topic:topicIndex};
+      for (const [i,item] of nodes.entries()) {
+        item.node.setAttribute('aria-current', String(i === branchIndex));
+        item.leaves.forEach((leaf,j) => leaf.setAttribute('aria-current', String(i === branchIndex && j === topicIndex)));
+      }
+      root.setAttribute('aria-current', String(branchIndex === null));
+      detail.replaceChildren();
+      const branch = lesson.branches[branchIndex];
+      const topic = branch?.topics[topicIndex];
+      const title = element('h2','',topic?.title ?? branch?.title ?? 'Nhớ nhanh');
+      title.tabIndex = -1;
+      if (branch) {
+        const label = element('p','branch-name',branch.title);
+        theme(label,branch.colors);
+        if (topic) detail.append(label);
+      }
+      detail.append(title,blocks(topic?.lines ?? branch?.lines ?? lesson.summary));
+      const links = element('div','subtopics');
+      if (branch) {
+        links.append(element('p','','Trong nhánh này'));
+        if (branch.lines.some(line => line.trim())) links.append(button('plain','Tổng quan nhánh',() => showSelection(branchIndex,null,true)));
+        branch.topics.forEach((item,i) => {
+          if (i !== topicIndex) links.append(button('plain',item.title,() => showSelection(branchIndex,i,true)));
+        });
+      } else {
+        links.append(element('p','','Ôn theo nội dung'));
+        lesson.branches.forEach((item,i) => links.append(button('plain',item.title,() => openBranch(i,true))));
+      }
+      if (links.children.length > 1) detail.append(links);
+      draw();
+      if (scroll) {
+        title.focus({preventScroll:true});
+        if (compactPage.matches) title.scrollIntoView({block:'nearest'});
+      }
+    }
+
+    function openBranch(index, scroll) {
+      const branch = lesson.branches[index];
+      const topicIndex = branch.lines.some(line => line.trim()) || !branch.topics.length ? null : 0;
+      showSelection(index,topicIndex,scroll);
+    }
+
+    function renderReading() {
+      reading.replaceChildren(blocks(lesson.summary));
+      for (const branch of lesson.branches) {
+        const group = element('section');
+        group.append(element('h2','',branch.title),blocks(branch.lines));
+        for (const topic of branch.topics) {
+          const item = element('section','topic');
+          item.append(element('h3','',topic.title),blocks(topic.lines));
+          group.append(item);
+        }
+        reading.append(group);
+      }
+    }
+
+    function openLesson(source) {
+      lesson = parse(source.markdown);
+      const number = `Buổi ${String(source.number).padStart(2,'0')}`;
+      byId('lesson-number').textContent = number;
+      byId('title').textContent = lesson.title;
+      byId('description').textContent = lesson.summary.filter(line => line.trim()).join(' ');
+      byId('branch-count').textContent = `${lesson.branches.length} nhánh`;
+      document.title = `${lesson.title} · AlgoCore Study Map`;
+      root = button('map-root',undefined,() => showSelection(null,null,true));
+      root.append(element('small','',number),element('strong','',lesson.title));
+      map.replaceChildren(canvas,root);
+      nodes = lesson.branches.map((branch,i) => {
+        const node = button('node',branch.title,() => openBranch(i,true));
+        theme(node,branch.colors);
+        const leaves = branch.topics.map((topic,j) => {
+          const leaf = button('leaf',topic.title,() => showSelection(i,j,true));
+          theme(leaf,branch.colors);
+          return leaf;
+        });
+        map.append(node,...leaves);
+        return {branch,node,leaves};
+      });
+      layout();
+      showSelection(null,null);
+      renderReading();
+    }
+
+    function mode(isReading) {
+      byId('show-map').setAttribute('aria-pressed',String(!isReading));
+      byId('show-reading').setAttribute('aria-pressed',String(isReading));
+      byId('workspace').hidden = isReading;
+      reading.hidden = !isReading;
+      if (!isReading) layout();
+    }
+
+    if (published.lesson) {
+      const { catalog, lesson: source } = published;
+      const home = new URL(published.home, location.href);
+      const entry = location.protocol === 'file:' ? 'index.html' : '';
+      const linkTo = id => new URL(`bai/${id}/${entry}`, home).href;
+      byId('home').href = new URL(entry, home).href;
+      catalog.forEach(item => lessonPicker.add(new Option(`Buổi ${item.number} · ${item.title}`, item.id)));
+      lessonPicker.value = source.id;
+      lessonPicker.hidden = catalog.length < 2;
+      lessonPicker.addEventListener('change',() => { location.href = linkTo(lessonPicker.value); });
+
+      const copyLink = byId('copy-link');
+      if (location.protocol !== 'file:' && navigator.clipboard) {
+        copyLink.hidden = false;
+        let feedback;
+        copyLink.addEventListener('click',async () => {
+          try {
+            await navigator.clipboard.writeText(linkTo(source.id));
+            copyLink.textContent = 'Đã sao chép link';
+          } catch {
+            location.href = linkTo(source.id);
+          }
+          clearTimeout(feedback);
+          feedback = setTimeout(() => { copyLink.textContent = 'Sao chép link buổi học'; }, 2500);
+        });
+      }
+      byId('show-map').addEventListener('click',() => mode(false));
+      byId('show-reading').addEventListener('click',() => mode(true));
+      byId('reset').addEventListener('click',() => { showSelection(null,null); root.focus(); });
+      openLesson(source);
+      new ResizeObserver(layout).observe(map);
+      compact.addEventListener('change',layout);
+    } else {
+      byId('error').textContent = 'Chạy node build.mjs rồi mở dist/index.html để xem Study Map.';
+      byId('error').hidden = false;
+      byId('workspace').hidden = true;
+      document.querySelector('.modes').hidden = true;
+    }
+  </script>
+</body>
+</html>
