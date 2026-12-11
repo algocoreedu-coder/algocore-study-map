@@ -109,24 +109,3 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 ### Distinguishing VM, container, and Pod
 
 - Choose the required kernel and isolation model first. A Pod groups containers. Its node’s runtime starts them.
-
-## Self-Check
-
-### Question 1 · Recall
-
-Name the three roles in the simplified execution core. Which storage holds a successfully saved note after power-off?
-
-> The processor executes instructions. Working memory holds instructions and data. Power enables operation. The saved copy remains on persistent secondary storage, such as the SSD.
-
-### Question 2 · Apply
-
-A school integrates private and public clouds. It deploys its own app on a managed runtime and OS. The app accepts Save from laptops and requests a write from a data service. Name the deployment model, the service model, and the app’s two roles.
-
-> Hybrid deployment and PaaS. The app is a server to laptops and a client of the data service. The school manages the app and student access.
-
-## Homework
-
-### Design a shared notes system
-
-- Sketch the path from laptop input to a saved class note. Label the boundary, requests, and responses.
-- Pick client–server or P2P for a frequently edited official note. Name a cloud deployment model, a service model, and an execution option. Give one reason for each choice.
