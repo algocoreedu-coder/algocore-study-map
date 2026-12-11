@@ -15,7 +15,7 @@ Trace how images, sound, and video become stored data. Calculate the raw payload
 
 - `GIF` indexes a palette of up to `256` colors per table and uses lossless `LZW` to preserve those indices. Reducing the source to a palette may discard colors before the LZW stage. GIF89a can store timed image sequences. `PNG` preserves stored samples losslessly, supports grayscale, indexed and truecolor data, and can include opacity through an alpha channel. Animated PNG uses APNG. At `16` bits per channel, RGB uses `48` bits per pixel and RGBA uses `64`.
 - Common baseline `JPEG` uses a transform and lossy quantization. Coarse quantization can add blocking or ringing while keeping the pixel dimensions. BMP, TIFF, WebP, and HEIC are raster formats or image containers. Inspect the encoding and feature support for the task.
-- A vector object stores geometry and style, such as a line's endpoints and stroke, a circle's center and radius, or a path's segments and control points. `SVG` can include both vector objects and embedded images. To show a path on a pixel display or raster printer, sample it at the target resolution. A traditional pen plotter converts the geometry into commands that move a physical pen along the path. Rendered 3D animation also produces raster frames for display.
+- A vector object stores geometry and style, such as a line's endpoints and stroke, a circle's center and radius, or a path's segments and control points. `SVG` can include both vector objects and embedded images. At a new size, a renderer samples a vector path from the geometry. Enlarging a coarse raster expands or interpolates its existing pixels. A pen plotter converts the geometry into commands that move a physical pen along the path. Rendered 3D animation produces raster frames for display.
 - A page description can position text, paths, and raster images. A PDF page can combine these objects. In `PostScript`, an interpreter executes drawing commands, such as move, draw, stroke, place scalable text, and finish the page. PostScript has ASCII syntax and can include binary data. HTML and XHTML describe document structure, CSS describes presentation, and XML is a markup syntax used by formats such as SVG.
 
 ### 3. Video, codecs, and delivery
@@ -36,7 +36,7 @@ Trace how images, sound, and video become stored data. Calculate the raw payload
 ### Encode a small image or repeated data
 
 - The `16` bytes `AAABBBBBCCDDDDDD` become `(3,A) (5,B) (2,C) (6,D)`. The four two-byte pairs use `8` bytes. Under the same scheme, `ABAB` has four runs and grows from `4` to `8` bytes.
-- In the `4 × 4` grayscale grid, zero-based row `2`, column `3` holds `1011`, level `11`. The entire grid uses `16 × 4 = 64` bits. A `640 × 480` image at `24` bits per pixel uses `921,600 B = 900 KiB` before headers or compression. Doubling both dimensions gives `3,686,400 B`.
+- In the `4 × 4` grayscale grid, zero-based row `2`, column `3` holds `1011`, level `11`. The grid uses `16 × 4 = 64` bits. In the direct RGB example, `(32, 160, 224)` stores the bytes `20 A0 E0` in RGB order. A `640 × 480` image at `24` bits per pixel uses `921,600 B = 900 KiB` before headers or compression. Doubling both dimensions gives `3,686,400 B`.
 
 ### Estimate a video payload
 
@@ -44,7 +44,7 @@ Trace how images, sound, and video become stored data. Calculate the raw payload
 
 ### Quantize and size a recording
 
-- A 3-bit quantizer has eight levels. In the lecture's offset code, `−1.00 V → 000`, `0.50 V → 110`, and `0.75 V → 111`. At `2 ms`, the `0.700 V` measurement maps to `0.75 V`. The error, stored minus measured, is `+0.05 V`.
+- In the teaching model, sample every `1 ms` (`1,000 samples/s`). The 3-bit quantizer chooses the nearest of eight levels from `−1.00 V` to `0.75 V` in `0.25 V` steps. At `0, 1, 2, 5 ms`, the measured values `0.000, 0.495, 0.700, −0.495 V` map to `0.00, 0.50, 0.75, −0.50 V`, with codes `100, 110, 111, 010`. At `2 ms`, stored minus measured is `+0.05 V`.
 - At `44,100 samples/s` per channel, `16 bits` per sample, and two channels, PCM uses `1,411,200 bits/s`. Ten seconds uses `1,764,000 B` of payload before metadata or compression.
 
 ## Common Mistakes

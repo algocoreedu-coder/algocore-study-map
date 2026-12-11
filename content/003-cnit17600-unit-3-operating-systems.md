@@ -9,13 +9,13 @@ Review the six parts of Lecture 03. Follow an editor saving note.txt while a bac
 - An `operating system` is system software that provides services to programs and users. It accepts requests and reports results or errors, manages program execution, and coordinates access to CPU time, RAM, storage, devices, and external interfaces.
 - Applications execute ordinary instructions on the CPU within their permitted resources. They request protected operations through an OS interface, commonly a `system call`. Abstractions such as file names hide device-specific details.
 - The `kernel` supplies essential privileged mechanisms. The wider OS includes interfaces, services, and tools that may run in user space. Essential kernel code and state remain available during operation, while some components load dynamically or on demand.
-- The `bootstrap` prepares the system and loads the OS or transfers control to it. In a `bare-metal` design, startup code or firmware starts the device program. Program code, firmware, or libraries supply services such as storage access, device polling or interrupt handling, and cleanup.
+- The `bootstrap` starts the OS, as traced in Unit 4. In a `bare-metal` design, firmware or startup code can start the device program directly. Program code, firmware, or libraries then provide services such as storage access, device polling or interrupt handling, and cleanup.
 - `Portability` depends on a supported instruction set and platform, compatible drivers, application APIs and runtimes, binary formats, and data formats. A familiar interface helps users operate the system.
 
 ### 2. Privilege and kernel designs
 
 - `User mode` restricts code to permitted resources. `Kernel mode` allows privileged operations. An approved service entry handles a protected request. A diagram of all OS services can include code in both modes.
-- A `monolithic kernel` keeps many core services, such as scheduling, memory management, file systems, and drivers, in kernel space. Direct calls can reduce boundary-crossing overhead. A serious privileged fault can affect the whole system.
+- A `monolithic kernel` keeps many core services, such as scheduling, memory management, file systems, and drivers, in kernel space. Traditional Unix illustrates this design. Direct calls can reduce boundary-crossing overhead. A serious privileged fault can affect the whole system.
 - A `modular monolithic kernel` adds supported components as loadable kernel modules. A loaded module has kernel privileges. Unloading depends on support, safe removal, and whether the module is in use. Linux is a common example.
 - A `microkernel` retains core mechanisms such as IPC, basic scheduling, and low-level memory management. Selected file, network, or device services run in separate processes and exchange messages. Isolation can contain faults. A configured restart may still need state recovery, and extra communication can add cost. QNX and GNU Hurd illustrate this family.
 - `Hybrid` is a broad label for designs that combine substantial kernel-space services with selected OS services in separate processes. Windows and macOS are often described as hybrid in this classification. Compare service placement, communication, and failure scope for the actual design.
@@ -25,8 +25,8 @@ Review the six parts of Lecture 03. Follow an editor saving note.txt while a bac
 - Classify a system by its hardware, organization, interaction, and intended workload. `Interactive` work alternates input and response. `Batch` work runs after submission with little routine interaction. `Event-driven` work starts in response to events such as requests, timers, or sensor signals.
 - `Single-user workstation` systems prioritize one primary user's applications and can also run background tasks. `Mobile OSs` manage portable hardware, touch and sensors, and constraints such as battery energy and heat.
 - `Mainframe systems` prioritize reliable high-volume transactions, batch jobs, and substantial I/O. `Network server systems` provide managed services such as files, web applications, printing, or databases to connected clients.
-- `Real-time systems` must produce the required response within a stated timing bound. `Embedded systems` perform a dedicated function inside equipment. An embedded design may run bare-metal or use an OS, and it is real-time when its requirements specify deadlines.
-- `Distributed operating systems` coordinate resources across machines at the OS level. Some present a shared system view. Look for evidence of OS-level coordination when classifying a system built from networked applications, servers, or middleware.
+- `Real-time systems` must produce the required response within a stated timing bound. A real-time operating system (`RTOS`) supports predictable scheduling and resource access. `Embedded systems` perform a dedicated function inside equipment. An embedded design may run bare-metal or use an OS, and it is real-time when its requirements specify deadlines.
+- `Distributed operating systems` coordinate resources across machines at the OS level. Some present a shared system view. Look for that coordination when evaluating a system built from networked applications, servers, or middleware such as the lecture's .NET and CORBA examples.
 
 ### 4. Processes, memory, and device I/O
 
@@ -47,7 +47,7 @@ Review the six parts of Lecture 03. Follow an editor saving note.txt while a bac
 ### 6. Files, networking, and administration
 
 - `File services` organize names, directories, and metadata such as size, ownership, timestamps, and permissions. They check access and coordinate operations such as creating, reading, writing, copying, moving, or deleting files. `Storage management` tracks free and allocated persistent capacity and coordinates device I/O.
-- `Journaling` records selected updates to help restore file-system consistency after interruption. A `backup` preserves recoverable copies under a policy. `Recovery` uses preserved information and tested procedures to restore data or service. Compression, remote file access, and auditing depend on the file system and configuration.
+- Use `journaling` for file-system consistency and use `backups` for recoverable copies. Unit 5 traces a journal transaction. OS recovery can also restore service using tested procedures. Depending on the file system and configuration, compression reduces storage use, remote access exposes network files, and auditing records activity for review.
 - `Network services` provide protocol support such as TCP/IP and coordinate interfaces and network device I/O. Applications such as browsers, email clients, streaming tools, and remote login programs use these facilities.
 - `Authentication` establishes identity. `Authorization` checks whether that identity may perform a specific operation. The OS enforces access to files, processes, and privileged resources.
 - A `CLI` accepts text. A `GUI` uses graphical controls. A `terminal` provides an input/output environment. A `shell` interprets commands, runs built-ins or launches programs, and requests OS services. A shell can read a script without an interactive terminal.

@@ -7,6 +7,7 @@ Read the format before decoding a word. Separate the value sign, exponent scale,
 ### 1. Notation, bias, and decimal normalization
 
 - A floating-point value uses a sign, a `significand` (called mantissa in the handout), a base, and an exponent. Moving the radix point and adjusting the exponent in the opposite sense preserves the value. The value sign sets positive or negative, and the exponent sets scale. Precision describes distinguishable detail at that scale. Range describes the available magnitudes.
+- In the lecture's fixed-width decimal integer model `SMMMMMMM`, one sign slot and seven magnitude digits give whole values from `−9,999,999` to `+9,999,999` in steps of `1`. Reallocating two slots to an exponent in `SEEMMMMM` gives five significant digits and a wider choice of scales.
 - In the classroom `SEEMMMMM` decimal format, `S` holds the sign, `EE` holds a biased exponent, and `MMMMM` holds five significand digits with an implicit point at the start. Normalize positive magnitude to `0.1 ≤ m < 1`. Store `E = e + bias` and recover `e = E − bias`. With codes `00–99`, excess-50 gives actual exponents `−50` to `+49`. The same rule gives `−47` to `+52` at bias `47`, `−25` to `+74` at bias `25`, and `−32` to `+67` at bias `32`.
 - Keep five digits by the stated rule, such as truncation toward zero or rounding to nearest. Pad trailing zeros when needed to fill the field. If rounding brings the significand to `1.0000`, normalize again and recheck the exponent. Excess-50 normal magnitudes run from `0.10000 × 10^-50 = 10^-51` to `0.99999 × 10^49 = 9.9999 × 10^48`. Code `00` is usable for scaled values in this decimal model. Zero is handled separately, and values below the normal minimum need the policy specified in the question.
 
@@ -41,7 +42,8 @@ Read the format before decoding a word. Separate the value sign, exponent scale,
 
 ### Align and round at the final precision
 
-- To add `0.12500 × 10^3` and `0.37500 × 10^2`, rewrite the second as `0.03750 × 10^3`. Add to get `0.16250 × 10^3 = 162.5` exactly. In binary32, the midpoint `1 + 2^-24` rounds to `1` under ties to even because its retained low significand bit is zero.
+- To add `0.12500 × 10^3` and `0.37500 × 10^2`, rewrite the second as `0.03750 × 10^3`. Add to get `0.16250 × 10^3 = 162.5` exactly. Rounding `0.999996 × 10^2` to five significant digits gives `1.0000 × 10^2`. Normalize again as `0.10000 × 10^3`, so the excess-50 code becomes `53`.
+- In binary32, the midpoint `1 + 2^-24` rounds to `1` under ties to even because its retained low significand bit is zero.
 
 ## Common Mistakes
 

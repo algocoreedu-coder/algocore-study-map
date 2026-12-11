@@ -27,24 +27,23 @@ Review both parts of Lecture 07. Trace how processors overlap work, then use the
 
 ### 4. Address space and effective addresses
 
-- A fully decoded `K`-bit address selects one of up to `2^K` locations. Multiply location count by bytes per addressable unit to find maximum capacity. For 32 address bits, byte addressing spans `4 GiB` and addressing four-byte words spans `16 GiB`. With 64-bit byte addresses, the theoretical span is `16 EiB`.
+- Apply Binary 101's address-count rule to the wider models. For 32 address bits, byte addressing spans `4 GiB` and addressing four-byte words spans `16 GiB`. With 64-bit byte addresses, the theoretical span is `16 EiB`.
 - An instruction field can specify a direct address or a displacement. In the teaching ISA, unsigned `1011₂` used directly selects `0x0B`. With base `0x1200`, the same field selects `0x1200 + 0x0B = 0x120B`.
 
 ### 5. Memory technologies and transfers
 
-- `DRAM` stores charge and needs refresh. Its density and cost make it common for system memory. `SRAM` holds its state without periodic refresh while powered and is common in fast caches. Both standard technologies are volatile.
-- `SDR` transfers data once per timing period. `DDR` transfers on both data timing edges. A DDR interface at `800 MHz` can deliver `1,600 MT/s` per data pin in the teaching model. Compute peak bandwidth from transfer rate times bus width in bytes. GDDR is a graphics memory family designed for high bandwidth.
+- Use the DRAM and SRAM cell comparison from Unit 6. Here, compare how synchronous memory interfaces move data. `SDR SDRAM` transfers once per timing period. `DDR SDRAM` transfers on both data timing edges, as in the system memory families DDR4 and DDR5. `GDDR`, such as GDDR7 in the lecture, is designed for graphics bandwidth. Use the stated transfer rate and width to compute peak bandwidth.
 - `Mask ROM` is fixed at manufacture. `EEPROM` is electrically programmable and commonly supports byte-level updates at its interface. `Flash` typically programs smaller units and erases larger blocks. `NVRAM` is the broader category of nonvolatile random-access memory. Compare the actual device and operation before assuming a write time. A small flash update can involve programming a page and later erasing a larger block.
 
 ### 6. Memory cells and selection
 
 - The `MAR` supplies the address. An enabled active-high decoder asserts one row select. In the two-bit example, `A1A0 = 10₂` selects `Y2`, where `Y2 = A1 ∧ ¬A0`.
-- Each cell stores one bit. The selected and enabled cell can expose its stored value on a read or update it on a write. In the teaching circuit, `R/W = 1` selects read and `R/W = 0` selects write. A read transfers the selected word to MDR. A write sends the MDR value to that word.
+- Each cell stores one bit. `Select = 1` and `Enable = 1` activate the cell in the teaching circuit. With `R/W = 0`, the write gate can store `D = 1` and change `Q` from `0` to `1`. With `R/W = 1`, a later read exposes the stored `Q = 1` to the MDR bit path.
 
 ### 7. Fixed-width bit operations and control flow
 
 - A `logical shift` (`LSL` or `LSR`) discards an outgoing bit and fills the vacant position with zero. An `arithmetic right shift` (`ASR`) copies the original sign bit into the vacant high position in the two's-complement model. A `rotate` (`ROL` or `ROR`) wraps the outgoing bit to the opposite end. All retain the chosen width.
-- A `multiplexer` selects the source for one output bit. In the four-bit shifter, each output has its own multiplexer and all share control `S`. With `S = 0` the circuit shifts left. With `S = 1` it shifts right. For output `Y2`, `Y2 = (¬S ∧ X1) ∨ (S ∧ X3)` selects exactly one source.
+- In the four-bit shifter, each output has a multiplexer and all use control `S`. With `S = 0` the circuit shifts left, and with `S = 1` it shifts right. Follow the selected bit positions here. Unit 17 derives the output equations from gates.
 - In the one-word instruction model, the sequential successor of `0x20` is `0x21`. A conditional branch at `0x20` sets PC to its target `0x30` when taken and to `0x21` otherwise. `CALL 0x40` from `0x20` saves return address `0x21` and sets PC to `0x40`. `RETURN` restores `0x21` to PC.
 
 ### 8. Stacks, call frames, and queues
@@ -74,7 +73,7 @@ Review both parts of Lecture 07. Trace how processors overlap work, then use the
 ### Compare shifts, rotates, and mux outputs
 
 - For eight-bit `10110001`, one-bit LSL gives `01100010`, LSR gives `01011000`, ASR gives `11011000`, ROL gives `01100011`, and ROR gives `11011000`. ASR and ROR happen to match for that input. With `10010110`, ASR gives `11001011` and ROR gives `01001011` because the old sign bit and the wrapped low bit differ.
-- For the four-bit mux shifter with input `1011`, `S = 0` selects `[X2, X1, X0, 0]` and gives `0110`. `S = 1` selects `[0, X3, X2, X1]` and gives `0101`. The two AND paths for Y2 feed an OR, letting S choose between X1 and X3.
+- For the four-bit mux shifter with input `1011`, `S = 0` selects `[X2, X1, X0, 0]` and gives `0110`. `S = 1` selects `[0, X3, X2, X1]` and gives `0101`.
 
 ### Follow stack and queue pointers
 
@@ -92,7 +91,7 @@ Review both parts of Lecture 07. Trace how processors overlap work, then use the
 ### Keep address, data, and transfer units distinct
 
 - An address identifies a location, and the location supplies a stored value. Capacity depends on the bytes per location. Use the specified offset interpretation when calculating an effective address.
-- Keep clock frequency in MHz, data rate in MT/s, and bandwidth in bytes per second. For a memory update, check the device's programming and erase units. SRAM holds its state without refresh while power is supplied.
+- Keep clock frequency in MHz, data rate in MT/s, and bandwidth in bytes per second. For a memory update, check the device's programming and erase units.
 
 ### Trace the selected bit or pointer
 

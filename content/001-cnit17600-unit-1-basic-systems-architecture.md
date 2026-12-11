@@ -1,6 +1,6 @@
 # CNIT 17600 · Unit 1 — Systems Architecture
 
-Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture across the full 141-slide lecture. Slides 140–141 list references.
+Review the basic and distributed architecture of a computer system. Set the system boundary, then trace how its components and nodes cooperate.
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Environment` — Everything outside the chosen boundary.
 - `System architecture` — The organization, connections, interactions, and operating constraints of a system.
 - `Interface` — A point of interaction between components or with the environment.
+- A reduced view can hide detail while keeping the same boundary. A subsystem view can choose a new boundary and environment. In the note example, a keyboard sends information to software while a power source supplies energy to the electronics. Interface compatibility, usable power, and accessible storage constrain the task.
 
 ### 2. Execution and peripherals
 
@@ -20,7 +21,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Volatile memory` — Loses its contents without power. Typical RAM is volatile.
 - `Power` — Supplies energy for hardware to operate.
 - `Persistent secondary storage` — Retains saved data without power, as an SSD does.
-- `Peripheral` — A component beyond the selected core that supports input, output, storage, graphics, audio, or networking.
+- `Peripheral` — A component beyond the selected core that supports functions such as input, output, storage, graphics processing on a GPU, audio, or networking.
 
 ### 3. Human–computer interaction
 
@@ -35,9 +36,9 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 
 - `Distributed system` — Multiple nodes cooperating on a task, with potentially different roles or workloads.
 - `Client` — A program that sends a request. A `server` handles it and returns data, confirmation, or an error.
-- `Logical tier` — A responsibility in the service chain. A tier can span multiple machines.
+- `Logical tier` — A responsibility in the service chain. A tier can span multiple machines, and adding machines at one tier can increase capacity without adding a tier. Extra nodes also add communication and administration work.
 - `Centralized service` — One logical access point for permissions, backups, and an authoritative version. Coordinate edits and plan capacity.
-- `High availability (HA)` — Designing for continued service during failure. `Failover` shifts work to an alternate node. Off-site redundancy helps with site failures.
+- `High availability (HA)` — Designing for continued service during failure. `Failover` shifts work to an alternate node. Off-site redundancy helps with site failures. For the shared-note service, plan synchronized data, spare capacity, and a tested takeover procedure.
 - `Scalability` — The ability to handle changing demand. `Resilience (resiliency)` — The ability to cope with and recover from failure.
 
 ### 5. Peer-to-peer architectures
@@ -74,7 +75,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Container` — Isolated processes packaged with application dependencies. Ordinary Linux containers share the host kernel, reducing overhead and requiring kernel compatibility.
 - `Container runtime` — Starts and runs containers on a node. Docker and Podman provide container tooling and engines. LXC provides Linux container tools.
 - `Pod` — The smallest deployable unit in Kubernetes. One or more containers run together on a node and share a network context. They can share configured storage.
-- `Kubernetes` — Orchestrates workload placement, scaling, and replacement across nodes. The node’s runtime executes the containers.
+- `Kubernetes` — Orchestrates workload placement, scaling, and replacement across nodes. In the lecture's startup path, Kubernetes schedules the Pod, the node's kubelet requests the start, and the container runtime executes the containers.
 
 ## Class Example
 
@@ -87,6 +88,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 ### Trace the kernel
 
 - Run separate Linux and Windows VMs when both kernels are required. Notes and search containers inside the Linux VM share that VM’s guest kernel.
+- One notes service can use client–server roles, a public cloud deployment, an IaaS management boundary, and VMs with containers as its implementation. Its architecture labels describe four separate design decisions.
 
 ## Common Mistakes
 

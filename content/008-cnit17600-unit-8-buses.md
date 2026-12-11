@@ -8,8 +8,8 @@ Review both parts of Lecture 08. Follow the signals in a memory transfer, then u
 
 - A `bus` carries signals between components such as the CPU, memory, and I/O controllers. Connections can use wires or printed circuit board traces inside a system, or electrical or optical links between devices.
 - An `address` selects a location or identifies a destination. `Data` carries the value. `Control` specifies the operation or coordinates timing, for example `READ`, `WRITE`, or `READY`. Some interfaces also supply power, such as USB through VBUS and ground.
-- An `n`-bit address field can encode `2^n` locations. A fully decoded 12-bit byte address selects one of `4,096` byte locations. The address width determines the number of possible locations, and the data width determines how many data bits travel in one transfer.
-- In the memory model, `MAR` supplies the address and `MDR` receives or supplies the value. In a read, the CPU sends the address and READ command, and memory returns a copy of the value. In a write, the CPU sends the address, WRITE command, and replacement value.
+- Apply the address-count rule from Binary 101. A fully decoded 12-bit byte address selects one of `4,096` locations. Count the data lines separately to find how many data bits one transfer carries.
+- Use the `MAR` and `MDR` register roles from Unit 6 to trace the bus signals. The initiator supplies address and control. The target drives the data path in a read, and the initiator drives it in a write.
 
 ### 2. Width, direction, and topology
 

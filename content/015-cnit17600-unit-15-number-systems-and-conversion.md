@@ -6,14 +6,14 @@ Extend the base-conversion rules from Binary 101 to octal, fractions, and fixed-
 
 ### 1. Address units and storage scale
 
-- A byte-addressed machine gives each byte an address. In the lecture model, a 32-bit word spans four consecutive byte addresses. A word-addressed system assigns an address per word. State the architecture's address unit, the word size, and the transfer width separately.
-- Use decimal prefixes in base `1,000` and binary prefixes in base `1,024`. Convert through bytes before changing units. For example, a `1 TB` label gives `10^12 bytes = 1,000 GB ≈ 931.323 GiB ≈ 0.909495 TiB`. Formatting and reserved space can affect the usable amount separately.
+- Apply Binary 101's word-size and address-count rules. A byte-addressed design gives an address to each byte, and a word-addressed design gives an address to each word. State the addressable unit, word size, and transfer width separately when counting locations or transfers.
+- Extend the `1 TB` example from Binary 101 to terabyte-scale calculations. The same `10^12` bytes are approximately `0.909495 TiB` after division by `2^40` bytes per TiB.
 - For a scale estimate, divide total capacity by capacity per drive and round up when whole drives are required. Account for bays per rack if asked. In a cost model, multiply by the stated price per unit. Compare the lecture's historical estimates using their years and assumptions. Annual GDP and a one-time drive purchase describe different quantities.
 - Storage size depends on the representation. Ask whether the count is for encoded text, image pixels, or audio samples, and apply the parameters of that format.
 
 ### 2. Octal and fractional conversion
 
-- For base `r`, sum each digit times its power of `r`. Repeated division gives integer remainders from least to most significant. Weighted subtraction starts with the largest position. Apply the integer division method with `8` for octal or `16` for hexadecimal. The allowed digits range from zero through `r − 1`.
+- Extend Binary 101's weighted-sum and repeated-division methods to base `8` and other integer bases. For octal, divide by `8` to find the digits from least to most significant. Each octal digit must be in `0–7`.
 - Group bits outward from the radix point, in threes for octal or fours for hexadecimal. Add zero padding at the outer ends when a group is incomplete. Fraction positions carry weights `r^-1`, `r^-2`, and so on. For example, the first three binary fractional weights are `1/2`, `1/4`, and `1/8`.
 - To convert a decimal fraction, repeatedly multiply the remaining fraction by the target base. Keep the integer digit at each step, then continue with the new fractional remainder. Read the digits in the order produced. Stop at zero or use the stated precision and rounding rule for a recurring expansion.
 
@@ -34,7 +34,7 @@ Extend the base-conversion rules from Binary 101 to octal, fractions, and fixed-
 
 ### Convert scale and radix
 
-- A decimal `1 PB` has `1,000 TB`, so it needs `1,000` one-TB drives or `500` two-TB drives before overhead. A `1 YB` target has `10^12 TB`. At the illustrative `$100/TB`, the purchase estimate is `$100 trillion`. At a hypothetical four percent monthly reduction, `0.96^12 ≈ 0.6127` of the initial price remains after a year.
+- A decimal `1 PB` has `1,000 TB`, so it needs `1,000` one-TB drives or `500` two-TB drives before overhead. A `1 ZB` target needs `10^9` one-TB drives and a `1 YB` target needs `10^12`. At the illustrative `$100/TB`, the one-yottabyte purchase estimate is `$100 trillion`. At a hypothetical four percent monthly reduction, `0.96^12 ≈ 0.6127` of the initial price remains after a year.
 - `97₁₀ = 01100001₂ = 61₁₆ = 141₈`. For octal, group as `001 100 001` or divide by eight and reverse the remainders `1, 4, 1`. For `0.625`, ×2 gives `1.25`, `0.50`, and `1.00` after carrying forward the fractional part each time. The binary fractional digits are `101`, so `5.625₁₀ = 101.101₂`.
 
 ### Add using the representation's rule
@@ -45,7 +45,7 @@ Extend the base-conversion rules from Binary 101 to octal, fractions, and fixed-
 ### Check overflow and extension
 
 - In eight bits, `126 + 8` stores `10000110`, which decodes as `−122`. The exact sum is `134`. Carry into the sign bit is `1`, carry out is `0`, so `C = 0` and `V = 1`.
-- In four-bit two's complement, `−4 + (−2)` gives `C = 1, V = 0`. `+4 + +6` gives `C = 0, V = 1`. `−8 + (−1)` gives `C = 1, V = 1`. Extending eight-bit `11110111` to 16 bits gives `11111111 11110111`, still `−9`.
+- In four-bit two's complement, `(C, V)` is `(0, 0)` for `+4 + +2`, `(1, 0)` for `−4 + (−2)`, `(0, 1)` for `+4 + +6`, and `(1, 1)` for `−8 + (−1)`. Extending eight-bit `11110111` to 16 bits gives `11111111 11110111`, still `−9`.
 
 ## Common Mistakes
 

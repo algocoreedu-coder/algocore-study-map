@@ -6,7 +6,7 @@ Identify the stored representation before interpreting bytes. Trace a text value
 
 ### 1. Represent and parse text
 
-- An encoding assigns meaning to a pattern. The byte `01000001` can represent unsigned `65`, ASCII `A`, or grayscale level `65`. File metadata or a protocol can tell the receiver which representation to use. Keyboard events are discrete and an input method or layout determines the resulting text. Other inputs may already be digital bytes or originate as a sampled continuous signal.
+- An encoding assigns meaning to a pattern. The byte `01000001` can represent unsigned `65`, ASCII `A`, or grayscale level `65`. File metadata or a protocol can tell the receiver which representation to use. A keyboard produces discrete events, and its layout and input method determine the resulting text. Use Unit 10 for the device paths that capture and digitize other inputs.
 - `Encode` maps data to a representation. `Decode` interprets it according to the agreed mapping. The operation depends on the format. Text codes identify characters, TrueType outlines describe glyph geometry, and XML describes structured data. Audio, video, and page formats organize their own types of data.
 - A digit character has a code. ASCII `7` is `0x37`, while the unsigned integer value `7` fits in a byte as `0x07`. Text `007` stores `30 30 37` in hex, preserving the shelf code's leading zeros. To parse a decimal quantity from ASCII, compute each digit as `byte − 0x30` and update `accumulator = accumulator × 10 + digit`. Check accepted characters and the destination type's range. Formatting converts a numeric value back into characters for display.
 
@@ -26,7 +26,7 @@ Identify the stored representation before interpreting bytes. Trace a text value
 - A `character` is an abstract text element. A `code point` is a number identified by `U+`, and an encoding writes scalar values as code units. A font supplies a `glyph` for display. The same displayed accented letter can be formed from one precomposed code point or a base letter plus a combining mark.
 - Unicode has `17` planes, from `U+0000` through `U+10FFFF`. Plane 0 is the BMP. The lowest `128` positions correspond to ASCII and the first `256` match ISO-8859-1 code values. The BMP includes a Private Use Area at `U+E000–U+F8FF`. Scalar values exclude the reserved surrogate range `U+D800–U+DFFF`.
 - `UTF-8` uses `1–4` bytes. `UTF-16` uses one 16-bit unit for a BMP scalar value or a pair for a supplementary value. `UTF-32` uses one 32-bit unit for each scalar value. The `U+` number identifies the value in all three forms. The serialized length depends on the form.
-- UTF-8 keeps ASCII as `0xxxxxxx`. The leading prefixes `110`, `1110`, and `11110` identify two-, three-, and four-byte sequences. Each continuation byte starts with `10`. The scalar ranges start at `U+0080`, `U+0800`, and `U+10000`, respectively. Check that all required continuation bytes are present and that the sequence represents a valid scalar value in the designated range. For web text, the declaration must match the byte encoding.
+- UTF-8 keeps `U+0000–U+007F` as the ASCII-compatible `0xxxxxxx` form, so the common ASCII characters in HTML keep their byte values. `U+0080–U+07FF` starts with `110`, `U+0800–U+FFFF` with `1110` for scalar values, and `U+10000–U+10FFFF` with `11110`. These ranges use two, three, and four bytes respectively, with each continuation byte starting with `10`. Check the required bytes, the scalar range, and the encoding declaration used to read or serve the text.
 
 ## Class Example
 

@@ -8,7 +8,7 @@ Review memory basics and CPU fundamentals from both parts of Lecture 06. Follow 
 
 - The `CPU` executes instructions. `Registers` hold active operands, addresses, instructions, and processor state. A `cache` holds copies of selected memory lines near execution. `Main memory` holds working instructions and data for active programs.
 - A typical hierarchy runs from registers through L1, L2, optional L3, DRAM, SSD, HDD, and archival media. Layers nearer execution typically have lower access latency, less capacity, and higher cost per bit. Exact characteristics vary by system.
-- In the lecture's archival examples, an automated tape library mounts a requested cartridge as `tertiary storage`. A cartridge requiring a person to retrieve and mount it is `offline storage`. The access method explains the distinction even when both use tape.
+- For the archive end of the hierarchy, use Unit 11's distinction between human-mounted offline media and automated tertiary storage. Here, follow the data through the layers closest to execution.
 - A saved file such as `readings.dat` is on persistent storage. The program works with the data the system makes available in RAM. A memory read can bring a line into cache and supply a value to a register. Saving a working result is a separate operation.
 - `DRAM` stores charge and needs periodic refresh. Its density and cost make it common for main memory. `SRAM` holds its state while powered without periodic refresh and commonly serves low-latency caches. Both are volatile.
 
@@ -46,8 +46,8 @@ Review memory basics and CPU fundamentals from both parts of Lecture 06. Follow 
 ### 6. Instruction sets and CPU time
 
 - An `ISA` defines the software-visible instruction encodings, registers, addressing, and effects. A `microarchitecture` implements that contract. Two CPUs can run the same machine code if both support its required ISA features. Changing cache size is an implementation example. Adding a software-visible opcode changes the ISA.
-- `RISC` designs tend toward regular encodings and an explicit load/store model. `CISC` traditions offer richer instruction forms, and some operations can use a memory operand directly. More registers can reduce memory traffic, while a complex instruction can perform work that would otherwise take several instructions.
-- Teaching examples include x86-64 and IBM z/Architecture in the CISC tradition, and Arm A64 and RISC-V in the RISC tradition. RISC-V specifies base ISAs such as `RV32I` and `RV64I` along with named extensions. Use the actual processor and workload to judge runtime.
+- `RISC` designs tend toward regular encodings and an explicit load/store model. Regular formats help decode instruction boundaries and fields. `CISC` traditions offer richer instruction forms, and some operations can use a memory operand directly. Richer operations can shorten a sequence, and supporting more forms adds design work. More registers can reduce memory traffic.
+- Teaching examples include x86-64 and IBM z/Architecture in the CISC tradition, and Arm A64 and RISC-V in the RISC tradition. A64 is the instruction set in Arm's AArch64 execution state. RISC-V specifies base ISAs such as `RV32I` and `RV64I` along with named extensions. Use the actual processor and workload to judge runtime.
 - `CPU time = executed instruction count × average CPI ÷ clock rate`. Multiply instruction count by average cycles per instruction to obtain total cycles. Divide by cycles per second to obtain time. Compare the same task on each implementation.
 
 ## Class Example

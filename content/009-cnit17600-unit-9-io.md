@@ -14,7 +14,7 @@ Trace an I/O operation from the device through its controller to the CPU or RAM.
 
 - Core links connect the CPU, main memory, and high-bandwidth devices. Peripheral links attach interfaces such as USB and SATA. A `bridge` or `hub` routes transactions between segments. Traffic from several devices can share an upstream link.
 - In the legacy two-bridge design, the CPU reaches the `Northbridge` over the front-side bus. The Northbridge connects to main memory and to graphics through AGP or PCIe. A hub link connects it to the `Southbridge`, which serves interfaces such as USB, SATA, and PCI. An optional Super I/O controller can provide legacy ports over LPC.
-- In the `Intel X299` example, DDR4 memory channels and processor PCIe lanes connect directly to the Core X CPU. USB, SATA, and chipset PCIe attach to the `platform controller hub (PCH)` and reach the CPU over `DMI 3.0`.
+- In the `Intel X299` example, DDR4 DIMMs use the Core X CPU's memory channels, and processor PCIe lanes connect directly to the CPU. USB, SATA, and chipset PCIe attach to the `platform controller hub (PCH)` and reach the CPU over `DMI 3.0`.
 - `Memory-mapped I/O` assigns controller registers locations in the address space used by load and store instructions. For example, the driver can read `STATUS` at `device base + 0x04`. `Port-mapped I/O` uses a separate I/O address space and architecture-specific operations, such as `IN` on x86.
 
 ### 3. Programmed I/O and notification
@@ -47,7 +47,8 @@ Trace an I/O operation from the device through its controller to the CPU or RAM.
 ### Trace an IRQ and return to Program A
 
 - Program A executes a sequential four-byte instruction at `0x0100` that leaves `R1 = 0x002A` unchanged. The eligible IRQ is accepted after that instruction completes. The saved resume PC is `0x0104`. The live PC becomes `0x0800`, the ISR entry address.
-- The ISR temporarily uses `R1 = 0x0063`. On return, `R1` is restored to `0x002A` and A continues at `0x0104`. If higher-priority ISR B suspends ISR A in a nested trace, B returns to ISR A's saved position first. The original program resumes when ISR A returns.
+- The ISR temporarily uses `R1 = 0x0063`. On return, `R1` is restored to `0x002A` and Program A continues at `0x0104`.
+- In the separate nested example, B and C are eligible handlers with higher priority than ISR A. B interrupts ISR A and returns to its saved position. C arrives after ISR A resumes and also returns to ISR A. The original program resumes after ISR A finishes. Each return restores the context that the corresponding interrupt suspended.
 - The printer example applies the same notification idea. The driver fills a buffer with a print chunk. The CPU can do other work while the printer consumes it. A ready IRQ tells the driver to check the queue and send another chunk if data remains.
 
 ### Trace a DMA disk read into RAM

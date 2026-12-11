@@ -6,7 +6,7 @@ Choose a storage medium by access pattern and update needs. Explain how a device
 
 ### 1. Storage roles and flash updates
 
-- Primary memory holds active instructions and data. `Online secondary storage` is attached and available to the running system. `Offline storage` needs to be connected or inserted. A `tertiary archive` can select and mount media on demand, for example in a robotic tape library. The role depends on deployment. The same USB drive is available online when connected and offline when unplugged.
+- Start at the working-memory layer from Unit 6 and classify the longer-term copies by how they become available. `Online secondary storage` is attached and accessible to the running system. `Offline storage` needs to be connected or inserted. A `tertiary archive` can select and mount media on demand, for example in a robotic tape library. The same USB drive serves offline storage when unplugged and becomes available online when connected.
 - In an SSD, the host supplies a logical block address (`LBA`). The controller's flash translation layer (`FTL`) maps it to NAND. NAND typically reads and programs pages and erases groups of pages called erase blocks. The controller tracks valid, stale, and free pages. The solid-state design reduces mechanical noise and improves shock tolerance. Heat depends on the device and workload.
 - For an update, the controller programs an erased page, commits the new mapping, and marks the old page stale. `Garbage collection` moves valid pages and updates their mappings before erasing the old block. `Wear leveling` distributes program and erase cycles across blocks to spread wear on NAND with finite endurance.
 
@@ -41,6 +41,10 @@ Choose a storage medium by access pattern and update needs. Explain how a device
 
 - At `7,200 RPM`, the spindle makes `120` revolutions per second. In the lecture's model, an `8.00 ms` seek, `4.167 ms` average rotational wait, and `0.0167 ms` transfer for one of `500` sectors give about `12.183 ms` in total. Add the unrounded components before rounding the final result.
 - A nominal `74-minute` CD-ROM at `75 sectors/s` contains `333,000` sectors. At `2,048` user bytes each, the Mode 1 payload is `681,984,000 bytes ≈ 650.4 MiB` before file-system overhead.
+
+### Choose a medium for each copy
+
+- Keep today's editable loan records on an online SSD or HDD. Distribute a fixed offline edition on a read-only optical disc when recipients have compatible drives. Use tape for long monthly backup runs that are retrieved infrequently. A robotic library can mount a requested cartridge on demand.
 
 ### Choose and recover a disk layout
 
