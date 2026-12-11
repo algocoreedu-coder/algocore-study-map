@@ -1,6 +1,6 @@
 # CNIT 17600 · Unit 3 — Operating Systems
 
-Review the six parts of Lecture 03. Follow an editor saving `note.txt` while a background task runs, then use the same system to connect kernel design, scheduling, and system services.
+Review the six parts of Lecture 03. Follow an editor saving note.txt while a background task runs, then use the same system to connect kernel design, scheduling, and system services.
 
 ## Key Concepts
 
