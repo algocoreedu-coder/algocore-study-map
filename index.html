@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,37 +83,37 @@
 </head>
 <body>
   <header class="top"><div class="wrap">
-    <a class="brand" id="home" href="./" aria-label="AlgoCore Study Map, trang đầu"><span class="brand-mark" aria-hidden="true">A</span>AlgoCore</a>
+    <a class="brand" id="home" href="./" aria-label="AlgoCore Study Map home"><span class="brand-mark" aria-hidden="true">A</span>AlgoCore</a>
     <span class="top-label">Study Map</span>
-    <select id="lessons" aria-label="Chọn buổi học" hidden></select>
+    <select id="lessons" aria-label="Choose a lesson" hidden></select>
   </div></header>
   <main class="wrap">
     <div class="intro">
       <div><p class="eyebrow" id="lesson-number"></p><h1 id="title">Study Map</h1><p class="description" id="description"></p></div>
-      <div class="modes" aria-label="Chế độ xem" role="group">
-        <button id="show-map" type="button" aria-pressed="true">Sơ đồ</button>
-        <button id="show-reading" type="button" aria-pressed="false">Đọc toàn bài</button>
+      <div class="modes" aria-label="View mode" role="group">
+        <button id="show-map" type="button" aria-pressed="true">Mind Map</button>
+        <button id="show-reading" type="button" aria-pressed="false">Read Full Lesson</button>
       </div>
     </div>
     <p class="error" id="error" role="alert" hidden></p>
     <div id="workspace" class="workspace">
       <section class="board" aria-labelledby="map-heading">
-        <div class="board-head"><h2 id="map-heading">Bản đồ buổi học</h2><span id="branch-count"></span></div>
+        <div class="board-head"><h2 id="map-heading">Lesson Map</h2><span id="branch-count"></span></div>
         <div class="map" id="map"><canvas class="connections" aria-hidden="true"></canvas></div>
         <div class="board-foot">
-          <p>Chọn một nhánh để xem lại nội dung.</p>
+          <p>Select a branch to review its content.</p>
           <div class="board-actions">
-            <button class="plain" id="copy-link" type="button" hidden>Sao chép link buổi học</button>
-            <button class="plain" id="reset" type="button">Về chủ đề</button>
+            <button class="plain" id="copy-link" type="button" hidden>Copy Lesson Link</button>
+            <button class="plain" id="reset" type="button">Back to Overview</button>
           </div>
         </div>
       </section>
-      <aside class="detail" aria-label="Nội dung nhánh đã chọn">
-        <div class="detail-head">Nội dung ôn tập</div>
+      <aside class="detail" aria-label="Selected branch content">
+        <div class="detail-head">Review Notes</div>
         <div class="detail-body" id="detail" aria-live="polite"></div>
       </aside>
     </div>
-    <article class="reading" id="reading" aria-label="Toàn bộ nội dung ôn tập" hidden></article>
+    <article class="reading" id="reading" aria-label="Full lesson" hidden></article>
   </main>
   <script id="lesson-data" type="application/json">{}</script>
   <script>
@@ -225,7 +225,7 @@
           if (!answer) {
             const disclosure = element('details');
             answer = element('p','answer');
-            disclosure.append(element('summary','','Xem đáp án'), answer);
+            disclosure.append(element('summary','','Show Answer'), answer);
             body.append(disclosure);
           } else answer.append(' ');
           inline(answer, line.slice(2));
@@ -351,7 +351,7 @@
       detail.replaceChildren();
       const branch = lesson.branches[branchIndex];
       const topic = branch?.topics[topicIndex];
-      const title = element('h2','',topic?.title ?? branch?.title ?? 'Nhớ nhanh');
+      const title = element('h2','',topic?.title ?? branch?.title ?? 'Quick Recap');
       title.tabIndex = -1;
       if (branch) {
         const label = element('p','branch-name',branch.title);
@@ -361,13 +361,13 @@
       detail.append(title,blocks(topic?.lines ?? branch?.lines ?? lesson.summary));
       const links = element('div','subtopics');
       if (branch) {
-        links.append(element('p','','Trong nhánh này'));
-        if (branch.lines.some(line => line.trim())) links.append(button('plain','Tổng quan nhánh',() => showSelection(branchIndex,null,true)));
+        links.append(element('p','','In This Branch'));
+        if (branch.lines.some(line => line.trim())) links.append(button('plain','Branch Overview',() => showSelection(branchIndex,null,true)));
         branch.topics.forEach((item,i) => {
           if (i !== topicIndex) links.append(button('plain',item.title,() => showSelection(branchIndex,i,true)));
         });
       } else {
-        links.append(element('p','','Ôn theo nội dung'));
+        links.append(element('p','','Review by Topic'));
         lesson.branches.forEach((item,i) => links.append(button('plain',item.title,() => openBranch(i,true))));
       }
       if (links.children.length > 1) detail.append(links);
@@ -398,13 +398,16 @@
       }
     }
 
+    const lessonLabel = number => `Lesson ${String(number).padStart(2,'0')}`;
+
     function openLesson(source) {
       lesson = parse(source.markdown);
-      const number = `Buổi ${String(source.number).padStart(2,'0')}`;
+      const number = lessonLabel(source.number);
       byId('lesson-number').textContent = number;
       byId('title').textContent = lesson.title;
       byId('description').textContent = lesson.summary.filter(line => line.trim()).join(' ');
-      byId('branch-count').textContent = `${lesson.branches.length} nhánh`;
+      const branchCount = lesson.branches.length;
+      byId('branch-count').textContent = `${branchCount} ${branchCount === 1 ? 'branch' : 'branches'}`;
       document.title = `${lesson.title} · AlgoCore Study Map`;
       root = button('map-root',undefined,() => showSelection(null,null,true));
       root.append(element('small','',number),element('strong','',lesson.title));
@@ -439,7 +442,7 @@
       const entry = location.protocol === 'file:' ? 'index.html' : '';
       const linkTo = id => new URL(`bai/${id}/${entry}`, home).href;
       byId('home').href = new URL(entry, home).href;
-      catalog.forEach(item => lessonPicker.add(new Option(`Buổi ${item.number} · ${item.title}`, item.id)));
+      catalog.forEach(item => lessonPicker.add(new Option(`${lessonLabel(item.number)} · ${item.title}`, item.id)));
       lessonPicker.value = source.id;
       lessonPicker.hidden = catalog.length < 2;
       lessonPicker.addEventListener('change',() => { location.href = linkTo(lessonPicker.value); });
@@ -447,16 +450,17 @@
       const copyLink = byId('copy-link');
       if (location.protocol !== 'file:' && navigator.clipboard) {
         copyLink.hidden = false;
+        const copyLabel = copyLink.textContent;
         let feedback;
         copyLink.addEventListener('click',async () => {
           try {
             await navigator.clipboard.writeText(linkTo(source.id));
-            copyLink.textContent = 'Đã sao chép link';
+            copyLink.textContent = 'Link Copied';
           } catch {
             location.href = linkTo(source.id);
           }
           clearTimeout(feedback);
-          feedback = setTimeout(() => { copyLink.textContent = 'Sao chép link buổi học'; }, 2500);
+          feedback = setTimeout(() => { copyLink.textContent = copyLabel; }, 2500);
         });
       }
       byId('show-map').addEventListener('click',() => mode(false));
@@ -477,7 +481,7 @@
       map.querySelectorAll('button').forEach(item => resize.observe(item));
       compact.addEventListener('change',scheduleLayout);
     } else {
-      byId('error').textContent = 'Chạy node build.mjs rồi mở dist/index.html để xem Study Map.';
+      byId('error').textContent = 'Run node build.mjs, then open dist/index.html to view the Study Map.';
       byId('error').hidden = false;
       byId('workspace').hidden = true;
       document.querySelector('.modes').hidden = true;

@@ -67,15 +67,15 @@ try {
     const target = '../001/';
     await mkdir(folder, { recursive: true });
     await writeFile(join(folder, 'index.html'), `${generated}
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="0; url=${target}">
   <link rel="canonical" href="${target}">
-  <title>Địa chỉ mới · AlgoCore Study Map</title>
+  <title>Lesson Moved · AlgoCore Study Map</title>
 </head>
-<body><p>Buổi học đã đổi địa chỉ. <a href="${target}">Mở buổi học</a></p></body>
+<body><p>This lesson has moved. <a href="${target}">Open the lesson</a></p></body>
 </html>
 `, 'utf8');
     active.add('005');
