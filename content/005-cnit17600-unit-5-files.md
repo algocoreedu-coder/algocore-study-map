@@ -11,6 +11,9 @@ Review the five parts of Lecture 05 by following readings.dat from a pathname an
 - A `record` organizes data for an application. A `block` or `cluster` is a unit used by the file system to allocate space. A record may cross a block boundary. The unused bytes in an allocated final block are called `slack space`.
 - A `journal` logs covered updates, marks a completed transaction with a commit, and checkpoints the changes to their final locations. Recovery skips incomplete transactions and can replay committed updates that still need to be applied.
 - In the ext4 examples, `ordered` mode logs metadata and writes related data before the metadata commit. `writeback` logs metadata while allowing those data writes to occur later. `journal` mode logs metadata and file data. Recovery can replay committed, logged updates. Uncommitted changes and data still in application buffers can be lost.
+
+![In the ordered-mode append example, the new record is written to F2, the metadata update is logged and committed, and the inode is updated at its final location.](../media/unit-05/journaling-ordered-append.gif "Compare the crash points before commit and before checkpoint. A valid commit lets recovery replay the logged size update if it has yet to reach the inode.")
+
 - Choose a file system for host support, workload, integrity, and portability. Lecture examples include NTFS for Windows, ext4 for Linux, APFS for macOS, FAT32 or exFAT for compatible removable media, and ZFS for bulk storage with appropriate integrity and redundancy settings. Check each target device's format support and file-size limits. The firmware-readable boot partition can use a different format from the OS volume.
 
 ### 2. Directories, paths, and links
@@ -51,25 +54,52 @@ Review the five parts of Lecture 05 by following readings.dat from a pathname an
 ### Size and find a reading
 
 - The lab file has 130 records of 64 bytes, so its logical size is `8,320 B`. It needs three `4,096 B` allocation units, or `12,288 B` of space. Its third unit holds `128 B` of data and `3,968 B` of slack. In the separate 100 B example at byte 4,000, `96 B` fit in F0 and `4 B` continue into F1.
+
+![The file uses three 4,096-byte allocation units. Its logical data ends at byte 8,320, leaving 3,968 bytes of slack. A separate record crosses the F0–F1 boundary.](../media/unit-05/logical-size-allocation-and-slack.jpg "Find the end of the data in F2, then measure the slack to the end of the allocated unit. Appending another 64-byte record still fits within the same three units.")
+
 - The index maps `S17` to record `65`. Its zero-based offset is `65 × 64 = 4,160 B`, which is `64 B` into `F1`. Seek to byte 4,160 and read 64 bytes. A sequential scan from the beginning visits records 0 through 65.
+
+![The index maps S17 to record 65. Its offset is 4,160 bytes, which is 64 bytes into F1. In the shown inode map, F1 is volume block 17.](../media/unit-05/find-record-s17.gif "Follow the record index to the file offset, then use the allocation map to reach storage. Keep the 64-byte offset within the mapped block.")
+
 - Appending one more 64 B record grows the file from `8,320 B` to `8,384 B`. The new size still fits in three allocation units in this model.
 
 ### Resolve paths, links, and permissions
 
 - From `/lab/review`, `../week05/readings.dat` resolves to `/lab/week05/readings.dat`. Following `current` from `review` reaches `week05`. A `back` symlink from `week05` to `review` creates a cycle if both links are followed.
+
+![The relative path starts at /lab/review and goes up to /lab before entering week05. The current and back symlinks can form a cycle between two directories.](../media/unit-05/paths-links-and-cycles.gif "Resolve the pathname from the working directory first. Then follow the symlink arrows and identify which directory the scan reaches again.")
+
 - `readings.dat` and `readings-copy.dat` identify inode 42. `latest.dat` stores the target text `readings.dat`. After unlinking `readings.dat`, `readings-copy.dat` still opens inode 42 and `latest.dat` is dangling.
+
+![Two hard links point to inode 42, while latest.dat stores the pathname readings.dat. Unlinking readings.dat leaves the other hard link usable and the symbolic link dangling.](../media/unit-05/hard-link-symbolic-link-and-unlink.gif "Follow the surviving name to inode 42. Then resolve the stored pathname in latest.dat to see why its lookup fails.")
+
 - With mode `rw- r-- ---` and no additional ACL, owner Maya can read and write, members of `lab-team` can read, and other users have no listed access.
+
+![Bash searches /lab/bin before /usr/bin for a bare analyze command in the stated example. A separate permissions matrix shows allowed file operations for the owner, group, and other users.](../media/unit-05/names-identity-and-access.jpg "Read PATH from left to right for the bare command. For the file access check, identify the user and apply the relevant mode bits to the requested action.")
 
 ### Map blocks and update free space
 
 - In the contiguous layout `F0–F2` occupy blocks `10–12`, so `F1` lands at `11`. In the linked layout `10 → 17 → 23`, follow one link to find `F1` at `17`. In the indexed layout, slot 1 of index block 31 maps `F1` to `17`.
+
+![Three allocation layouts keep file blocks F0, F1, and F2 in logical order. Contiguous allocation maps F1 to volume block 11, and linked and indexed allocation map it to volume block 17.](../media/unit-05/contiguous-linked-indexed-allocation.jpg "Find F1 in each layout by adding to the start block, following one link, or reading index slot 1.")
+
 - With free runs `10–14`, `20–22`, and `30–33` in that scan order, first-fit takes `10–12` for a three-block request. Best-fit takes `20–22`, the smallest adequate run.
+
+![For a three-block request, first-fit selects 10–12 from the first run, while best-fit selects the entire run at 20–22.](../media/unit-05/first-fit-vs-best-fit.jpg "Compare the free runs that remain after each choice. The effect on later requests depends on the sizes they need.")
+
 - The free-space bitmap starts at `10110101` with list `1 → 4 → 6`. Allocating block 1 changes the bitmap to `11110101` and leaves `4 → 6`. Releasing block 3 gives `11100101` and list `4 → 6 → 3`.
+
+![The free-space bitmap and free list update when block 1 is allocated from the head and block 3 is released at the tail.](../media/unit-05/free-space-bitmap-and-free-list.gif "Use 1 for used and 0 for free in this example. For each operation, change the bit and check the corresponding free-list entry.")
 
 ### Compare inode and MFT retrieval
 
 - In the inode example, `4,096 ÷ 8 = 512` pointers fit in one index block. Single indirect covers `F10` through `F521`. Double indirect begins at `F522 = F(10 + 512)`. Triple indirect begins at `F262666 = F(10 + 512 + 512²)`. The lab file uses direct slots, including slot 1 to reach volume block 17 for record 65.
+
+![Inode 42 uses direct slot 1 to map F1 to volume block 17. The lecture's ten-direct-slot model shows single, double, and triple indirect levels starting at F10, F522, and F262666.](../media/unit-05/inode-block-map.jpg "Count the pointer-block levels after the direct slots. Use the stated inode format to determine where each indirect range begins.")
+
 - In the separate NTFS example, the five bytes of `HELLO` are a resident value in record 40. The nonresident `readings.dat` stream in record 72 maps `VCN 0, 1, 2` to `LCN 10, 17, 23`. Record 129 begins at `129 × 64 = 8,256 B`, which is `64 B` into `VCN 2`. Use that same offset in `LCN 23`.
+
+![One NTFS MFT record stores HELLO as resident data. Another maps a nonresident stream to volume clusters. Record 129 is 64 bytes into VCN 2, which maps to LCN 23.](../media/unit-05/ntfs-mft-resident-and-nonresident.jpg "Find the resident value inside its MFT record. For the nonresident stream, map the cluster number and carry the same offset into the volume cluster.")
 
 ## Common Mistakes
 
