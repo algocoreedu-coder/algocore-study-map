@@ -11,6 +11,8 @@
 
 Trang đầu mở buổi có số lớn nhất. Danh sách buổi học sắp xếp theo số. Website và repo đều công khai, phù hợp với tài liệu được phép chia sẻ.
 
+Đặt hình trong `media/` và chèn một dòng riêng dưới chủ đề, dạng `![Mô tả ảnh](../media/unit-01/ten-hinh.png "Chú thích")`. GIF dùng cùng cú pháp. Đặt thêm hình tĩnh `ten-hinh-still.png` cạnh `ten-hinh.gif` để học viên chủ động phát hoặc dừng chuyển động.
+
 ## Xem tại máy
 
 Dùng Node.js 22 trở lên. Chạy `node build.mjs` rồi mở `dist/index.html`. Các trang được tạo trong `dist/`. Khi thêm một buổi, chỉ cần commit file Markdown và tài nguyên nguồn cần thiết cho bài.

@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,6 +53,7 @@ try {
   }
 
   await mkdir(routes, { recursive: true });
+  await cp(join(root, 'media'), join(output, 'media'), { recursive: true });
   for (const lesson of lessons) {
     const folder = join(routes, lesson.id);
     await mkdir(folder, { recursive: true });

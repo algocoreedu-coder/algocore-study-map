@@ -58,6 +58,12 @@
     .topic p,.topic ul{margin:0 0 13px}
     .topic ul{padding-left:20px}
     .topic>.topic-body>:last-child{margin-bottom:0}
+    .lesson-figure{margin:0 0 17px}
+    .lesson-figure img{display:block;width:100%;height:auto;aspect-ratio:auto 16/9;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+    .lesson-figure figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+    .figure-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+    .figure-actions .plain{display:inline-flex;align-items:center;min-height:36px}
+    .figure-actions a{color:#125346}
     .subtopics{display:flex;flex-wrap:wrap;gap:7px;margin-top:23px;padding-top:15px;border-top:1px solid var(--line)}
     .subtopics p{width:100%;margin:0 0 3px;font-size:12px;font-weight:700;color:var(--muted)}
     .subtopics button{min-height:34px;white-space:normal;text-align:left}
@@ -77,7 +83,7 @@
       .board-head,.board-foot{padding-inline:12px}.board-foot{flex-wrap:wrap}
       .map-root{width:min(49%,174px);min-height:76px}.map-root strong{font-size:clamp(18px,5.4vw,21px)}
       .node{width:42%;min-height:44px;font-size:12px}.leaf{display:none}
-      .detail-body,.detail-head{padding-inline:16px}.subtopics button,.modes button{min-height:44px}
+      .detail-body,.detail-head{padding-inline:16px}.subtopics button,.modes button,.figure-actions .plain{min-height:44px}
     }
   </style>
 </head>
@@ -190,6 +196,36 @@
       });
     }
 
+    function illustration(alt, path, caption) {
+      const figure = element('figure','lesson-figure');
+      const image = element('img');
+      const actions = element('div','figure-actions');
+      const fullSize = element('a','plain','Open full size');
+      const source = new URL(`${published.home}${path}`,location.href).href;
+      const animated = path.endsWith('.gif');
+      const still = animated ? source.replace(/\.gif$/, '-still.png') : source;
+      image.alt = alt;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.src = still;
+      fullSize.href = still;
+      fullSize.target = '_blank';
+      fullSize.rel = 'noopener';
+      if (animated) {
+        const toggle = button('plain','Play animation',() => {
+          const playing = image.src === source;
+          image.src = playing ? still : source;
+          fullSize.href = image.src;
+          toggle.textContent = playing ? 'Play animation' : 'Stop animation';
+        });
+        actions.append(toggle);
+      }
+      actions.append(fullSize);
+      figure.append(image,actions);
+      if (caption) figure.append(element('figcaption','',caption));
+      return figure;
+    }
+
     // Một tập con Markdown có chủ đích. Tạo DOM bằng text node để nội dung .md không chèn HTML vào trang.
     function blocks(lines) {
       const body = element('div','topic-body');
@@ -211,6 +247,12 @@
         }
         if (code) {
           code.append((code.childNodes.length ? '\n' : '') + line);
+          continue;
+        }
+        const media = /^!\[([^\]]+)\]\(\.\.\/(media\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:png|gif))(?: "([^"]+)")?\)$/.exec(line.trim());
+        if (media) {
+          body.append(illustration(media[1],media[2],media[3]));
+          paragraph = list = answer = undefined;
           continue;
         }
         if (!line.startsWith('- ')) list = undefined;
