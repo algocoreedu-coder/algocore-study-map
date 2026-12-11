@@ -11,7 +11,7 @@
 
 Trang đầu mở buổi có số lớn nhất. Danh sách buổi học sắp xếp theo số. Website và repo đều công khai, phù hợp với tài liệu được phép chia sẻ.
 
-Đặt hình trong `media/` và chèn một dòng riêng dưới chủ đề, dạng `![Mô tả ảnh](../media/unit-01/ten-hinh.png "Chú thích")`. GIF dùng cùng cú pháp. Đặt thêm hình tĩnh `ten-hinh-still.png` cạnh `ten-hinh.gif` để học viên chủ động phát hoặc dừng chuyển động.
+Đặt hình PNG, JPEG hoặc GIF trong `media/` và chèn một dòng riêng dưới chủ đề, dạng `![Mô tả ảnh](../media/unit-01/ten-hinh.png "Chú thích")`. Đặt thêm hình tĩnh `ten-hinh-still.png` cạnh `ten-hinh.gif` để học viên chủ động phát hoặc dừng chuyển động.
 
 ## Xem tại máy
 

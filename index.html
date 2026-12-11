@@ -249,7 +249,7 @@
           code.append((code.childNodes.length ? '\n' : '') + line);
           continue;
         }
-        const media = /^!\[([^\]]+)\]\(\.\.\/(media\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:png|gif))(?: "([^"]+)")?\)$/.exec(line.trim());
+        const media = /^!\[([^\]]+)\]\(\.\.\/(media\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:png|jpe?g|gif))(?: "([^"]+)")?\)$/.exec(line.trim());
         if (media) {
           body.append(illustration(media[1],media[2],media[3]));
           paragraph = list = answer = undefined;
