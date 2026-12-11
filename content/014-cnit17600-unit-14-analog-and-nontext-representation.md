@@ -1,0 +1,59 @@
+# CNIT 17600 · Unit 14 — Analog and Nontext Representation
+
+Trace how images, sound, and video become stored data. Calculate the raw payload first, then explain how compression, codecs, containers, and output devices affect its use.
+
+## Key Concepts
+
+### 1. Compression and raster data
+
+- `Lossless compression` reconstructs the exact input. `Lossy compression` reconstructs an approximation after discarding or representing some detail more coarsely. Predictable information can be represented more compactly. The size gain depends on the data and the chosen coding.
+- `Run-length encoding (RLE)` stores each run as a count and symbol in the lecture's scheme. Decode by repeating each symbol. Long runs save space. Many short runs add overhead.
+- A `raster` stores a pixel grid. Row-major order reads each row from left to right. At `b` bits per sample there are up to `2^b` values or palette indices. One-bit monochrome has `2` values, four-bit grayscale has `16` levels, and eight-bit grayscale has `256`. Direct RGB with eight bits per channel uses `24` bits per pixel and permits `16,777,216` channel combinations. RGB adds light from the three channels.
+- For a packed raw raster, use `width × height × bits per pixel ÷ 8` for bytes. Include palette, padding, headers, and compression only when the question specifies them. Doubling both dimensions gives four times the pixels. Increasing bit depth changes the number of bits at each pixel.
+
+### 2. Image formats, vector paths, and pages
+
+- `GIF` indexes a palette of up to `256` colors per table and uses lossless `LZW` to preserve those indices. Reducing the source to a palette may discard colors before the LZW stage. GIF89a can store timed image sequences. `PNG` preserves stored samples losslessly, supports grayscale, indexed and truecolor data, and can include opacity through an alpha channel. Animated PNG uses APNG. At `16` bits per channel, RGB uses `48` bits per pixel and RGBA uses `64`.
+- Common baseline `JPEG` uses a transform and lossy quantization. Coarse quantization can add blocking or ringing while keeping the pixel dimensions. BMP, TIFF, WebP, and HEIC are raster formats or image containers. Inspect the encoding and feature support for the task.
+- A vector object stores geometry and style, such as a line's endpoints and stroke, a circle's center and radius, or a path's segments and control points. `SVG` can include both vector objects and embedded images. To show a path on a pixel display or raster printer, sample it at the target resolution. A traditional pen plotter converts the geometry into commands that move a physical pen along the path. Rendered 3D animation also produces raster frames for display.
+- A page description can position text, paths, and raster images. A PDF page can combine these objects. In `PostScript`, an interpreter executes drawing commands, such as move, draw, stroke, place scalable text, and finish the page. PostScript has ASCII syntax and can include binary data. HTML and XHTML describe document structure, CSS describes presentation, and XML is a markup syntax used by formats such as SVG.
+
+### 3. Video, codecs, and delivery
+
+- Raw RGB video is a timed sequence of rasters. Multiply `bytes per frame × frames/s × duration`. A video encoder can exploit patterns within frames and predictable changes between frames. A decoder reconstructs frames from the coded stream.
+- A `codec` defines how a media stream is encoded and decoded. A `container` such as MP4 or AVI organizes streams, timing, and metadata. An MP4 can hold H.264 video and a separate audio stream. Decoder support matters at both levels.
+- Identify `H.262` as MPEG-2 Video, `H.264/AVC` as MPEG-4 Part 10, and `H.265/HEVC` as High Efficiency Video Coding. MPEG-4 Part 2 is a separate coding standard from Part 10. Compare coding choices using quality at the stated bit rate, encoding cost, and decoder support.
+- For compressed payload size, add average stream rates in the same units, multiply by duration, and divide by eight. A streaming player receives, buffers, decodes, and presents according to timestamps. If sustained delivery falls below consumption, its buffer can empty. An adaptive player can select a lower-bitrate rendition.
+
+### 4. Sampling, quantization, and audio formats
+
+- An ADC `samples` an analog waveform at chosen instants and `quantizes` each amplitude to a representable level. `PCM` encodes the chosen level. Sample rate controls time spacing, bit depth controls the number of amplitude codes, and channel count controls how many samples each frame holds.
+- `44.1 kHz` is `44,100` samples/s per channel in the CD example, and `48 kHz` is common in video production. For ideal band-limited sampling, the input frequencies must stay below half the sample rate. An anti-aliasing filter limits the bandwidth. With fixed-width PCM, `payload bytes = sample rate × bits per sample per channel × channels × seconds ÷ 8`.
+- A `WAV` container often holds PCM and can hold other audio formats. `FLAC` preserves waveform samples losslessly. `MP3` is lossy and can use psychoacoustic masking to represent less audible detail with lower precision. `MIDI` stores note, timing, and controller events and relies on a synthesizer for playback. Stereo can capture distinct left and right waveforms.
+
+## Class Example
+
+### Encode a small image or repeated data
+
+- The `16` bytes `AAABBBBBCCDDDDDD` become `(3,A) (5,B) (2,C) (6,D)`. The four two-byte pairs use `8` bytes. Under the same scheme, `ABAB` has four runs and grows from `4` to `8` bytes.
+- In the `4 × 4` grayscale grid, zero-based row `2`, column `3` holds `1011`, level `11`. The entire grid uses `16 × 4 = 64` bits. A `640 × 480` image at `24` bits per pixel uses `921,600 B = 900 KiB` before headers or compression. Doubling both dimensions gives `3,686,400 B`.
+
+### Estimate a video payload
+
+- Ten seconds of `1,920 × 1,080`, 24-bit RGB at `30 frames/s` gives `300` frames at `6,220,800 B` each, for `1,866,240,000 B` of raw video. For a coded example at `8 Mb/s` video plus `192 kb/s` audio, ten seconds gives `10,240,000 B` of stream payload before container and transport overhead.
+
+### Quantize and size a recording
+
+- A 3-bit quantizer has eight levels. In the lecture's offset code, `−1.00 V → 000`, `0.50 V → 110`, and `0.75 V → 111`. At `2 ms`, the `0.700 V` measurement maps to `0.75 V`. The error, stored minus measured, is `+0.05 V`.
+- At `44,100 samples/s` per channel, `16 bits` per sample, and two channels, PCM uses `1,411,200 bits/s`. Ten seconds uses `1,764,000 B` of payload before metadata or compression.
+
+## Common Mistakes
+
+### Count what the format actually stores
+
+- State whether a question asks for raw samples, coded payload, or full file size. Keep bits and bytes separate. Scale width and height independently and include channel count only where the representation requires it.
+- Identify the codec from the stream information and the container from its structure. Review the palette step and the lossless GIF coding step separately. Inspect SVG and PDF for embedded raster images before predicting scaling or file size.
+
+### Name the change in the signal
+
+- Use sample rate for when measurements are taken and bit depth for the available amplitude levels. When estimating audio size, use samples per second per channel. Choose PCM or lossless coding for an exact waveform archive and MIDI for performance instructions.
