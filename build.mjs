@@ -60,8 +60,28 @@ try {
   }
   await writeFile(join(output, 'index.html'), render(lessons.at(-1), './'), 'utf8');
 
-  // Khi build lại tại máy, chỉ bỏ các trang cũ có dấu nhận diện do script này tạo.
   const active = new Set(catalog.map(lesson => lesson.id));
+  // Giữ link đã chia sẻ cho Unit 1 sau khi đổi số buổi từ 005 sang 001.
+  if (active.has('001') && !active.has('005')) {
+    const folder = join(routes, '005');
+    const target = '../001/';
+    await mkdir(folder, { recursive: true });
+    await writeFile(join(folder, 'index.html'), `${generated}
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <link rel="canonical" href="${target}">
+  <title>Địa chỉ mới · AlgoCore Study Map</title>
+</head>
+<body><p>Buổi học đã đổi địa chỉ. <a href="${target}">Mở buổi học</a></p></body>
+</html>
+`, 'utf8');
+    active.add('005');
+  }
+
+  // Khi build lại tại máy, chỉ bỏ các trang cũ có dấu nhận diện do script này tạo.
   for (const folder of await readdir(routes, { withFileTypes: true })) {
     if (!folder.isDirectory() || !/^\d+$/.test(folder.name) || active.has(folder.name)) continue;
     const filename = join(routes, folder.name, 'index.html');
