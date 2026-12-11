@@ -1,53 +1,53 @@
-# [Tên buổi học]
+# [Lesson title]
 
-[Nhớ nhanh: Viết 1–2 câu nhắc lại chủ đề và điều học viên làm được sau buổi này.]
+[Summarize the topic and what students can do after this lesson in one or two sentences.]
 
-## Kiến thức
+## Key Concepts
 
-### [Khái niệm chính]
+### [Main concept]
 
-- [Giải thích khái niệm bằng từ ngữ đã dùng trên lớp.]
-- [Nêu khi nào dùng và dấu hiệu giúp nhận ra.]
+- [Explain the concept in the same terms you used in class.]
+- [Describe when it applies and how to recognize that situation.]
 
-### [Quy tắc hoặc các bước thực hiện]
+### [Rule or steps]
 
-- [Bước đầu tiên hoặc điều kiện cần kiểm tra.]
-- [Bước tiếp theo và cách kiểm tra kết quả.]
+- [State the first step or what to check before starting.]
+- [Describe the next step and how to check the result.]
 
-## Ví dụ trên lớp
+## Class Example
 
-### [Tên ví dụ đã làm]
+### [Title of the worked example]
 
-- [Đề bài hoặc tình huống học viên đã gặp.]
-- [Cách làm từng bước, kèm lý do của bước dễ nhầm.]
-- [Kết quả và cách tự đối chiếu.]
+- [Include the problem or situation students saw in class.]
+- [Work through the steps and explain the one students are most likely to find confusing.]
+- [Give the result and show students how to check their own work.]
 
-## Lỗi thường gặp
+## Common Mistakes
 
-### [Tên lỗi hoặc chỗ dễ nhầm]
+### [Name the mistake or point of confusion]
 
-- [Dấu hiệu nhận biết lỗi.]
-- [Vì sao lỗi xảy ra.]
-- [Cách sửa và cách tự kiểm tra lại.]
+- [Describe how to spot the mistake.]
+- [Explain why it happens.]
+- [Show how to fix it and verify the correction.]
 
-## Tự kiểm tra
+## Self-Check
 
-### Câu 1 · Nhắc lại kiến thức
+### Question 1 · Recall
 
-[Đặt một câu hỏi ngắn để học viên tự nhớ lại một ý chính.]
+[Ask a short question that prompts students to recall one key idea.]
 
-> [Đáp án câu 1. Nêu ý cần nhớ và giải thích ngắn.]
+> [Give the answer and briefly explain the key idea.]
 
-### Câu 2 · Áp dụng
+### Question 2 · Apply
 
-[Đưa một tình huống mới để học viên thử áp dụng, dự đoán kết quả hoặc sửa lỗi.]
+[Give students a new situation and ask them to apply a concept, predict an outcome, or fix a mistake.]
 
-> [Đáp án câu 2. Nêu kết quả và một bước giải thích để học viên tự đối chiếu.]
+> [Give the answer and explain one step students can use to check their reasoning.]
 
-## Bài tập về nhà
+## Homework
 
-### [Tên bài tập]
+### [Assignment title]
 
-- [Việc học viên cần làm.]
-- [Sản phẩm cần hoàn thành hoặc nộp.]
-- [Cách tự kiểm tra và hạn nộp nếu có.]
+- [Describe what students need to do.]
+- [State what they need to complete or submit.]
+- [Explain how to check their work and give a due date if applicable.]
