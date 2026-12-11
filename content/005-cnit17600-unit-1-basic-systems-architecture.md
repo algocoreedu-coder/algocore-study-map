@@ -4,7 +4,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 
 ## Key Concepts
 
-### 1. Systems and boundaries (slides 3–16)
+### 1. Systems and boundaries
 
 - `System` — Linked components working together as a unit.
 - `System boundary` — The line defining what the model includes.
@@ -12,7 +12,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `System architecture` — The organization, connections, interactions, and operating constraints of a system.
 - `Interface` — A point of interaction between components or with the environment.
 
-### 2. Execution and peripherals (slides 17–36)
+### 2. Execution and peripherals
 
 - `Simplified execution core` — Processor, working memory, and power for an already-loaded program and its data.
 - `Processor (CPU)` — Executes program instructions.
@@ -22,7 +22,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Persistent secondary storage` — Retains saved data without power, as an SSD does.
 - `Peripheral` — A component beyond the selected core that supports input, output, storage, graphics, audio, or networking.
 
-### 3. Human–computer interaction (slides 37–52)
+### 3. Human–computer interaction
 
 - `HCI` — How people give input and receive output or feedback.
 - `Input` — Data or commands sent to the system through a keyboard, mouse, touch sensor, microphone, or other input method.
@@ -31,7 +31,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Punched card` — Input when read, output when produced.
 - `Early interfaces` — DIP switches set inputs or settings. Dials and levers adjusted operations. Cranks could supply power or control, and bells or buzzers signaled events.
 
-### 4. Distributed systems and client–server (slides 53–70)
+### 4. Distributed systems and client–server
 
 - `Distributed system` — Multiple nodes cooperating on a task, with potentially different roles or workloads.
 - `Client` — A program that sends a request. A `server` handles it and returns data, confirmation, or an error.
@@ -40,7 +40,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `High availability (HA)` — Designing for continued service during failure. `Failover` shifts work to an alternate node. Off-site redundancy helps with site failures.
 - `Scalability` — The ability to handle changing demand. `Resilience (resiliency)` — The ability to cope with and recover from failure.
 
-### 5. Peer-to-peer architectures (slides 71–86)
+### 5. Peer-to-peer architectures
 
 - `Peer-to-peer (P2P)` — Participants can both request and provide resources. Peer roles can change with each exchange.
 - `Discovery` — Finds peers or copies. A hybrid P2P design can use a central directory for discovery and leave file transfers to peers.
@@ -48,7 +48,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Version conflict` — Independent edits create competing copies. Use version identifiers and conflict-resolution rules.
 - `Moderation and trust` — Control participation and sharing. Verify file sources and content. Moderation may be centralized.
 
-### 6. Cloud and deployment models (slides 87–103)
+### 6. Cloud and deployment models
 
 - `Cloud computing` — Network access to pooled, configurable resources that users can provision and release on demand. Physical equipment supports those resources.
 - `Five cloud characteristics` — On-demand self-service (provision directly), broad network access (serve varied clients), resource pooling (share capacity), rapid elasticity (expand or shrink), and measured service (track usage).
@@ -57,7 +57,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Hybrid cloud` — Integrates distinct clouds, commonly private and public. `Cloud bursting` uses integrated public capacity for peak demand.
 - `Multicloud` — Uses services from at least two cloud providers. A deployment can be both hybrid and multicloud.
 
-### 7. Cloud service models and trade-offs (slides 104–119)
+### 7. Cloud service models and trade-offs
 
 - `SaaS (Software as a Service)` — Use an application the provider operates.
 - `PaaS (Platform as a Service)` — Deploy your application while the provider manages the runtime, OS, and infrastructure.
@@ -67,7 +67,7 @@ Review 01 Basic Systems Architecture and 02 Distributed Systems Architecture acr
 - `Shared responsibility` — The provider operates its contracted layers. Customers manage identities, data access, and service configuration, with other duties depending on the model.
 - `Trade-offs` — Cloud can reduce upfront costs and maintenance and support collaboration and scaling. Check ongoing costs, outages, provider dependence, and migration. Plan exports, backups, and restore tests.
 
-### 8. Bare metal, VMs, and containers (slides 120–139)
+### 8. Bare metal, VMs, and containers
 
 - `Bare-metal deployment` — The OS runs directly on the hardware. A Type 1 hypervisor can also run directly on hardware to host VMs.
 - `Hypervisor` — Creates and manages VMs and allocates host resources. A `virtual machine (VM)` has its own guest OS and kernel.
