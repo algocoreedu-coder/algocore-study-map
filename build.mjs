@@ -54,6 +54,7 @@ try {
 
   await mkdir(routes, { recursive: true });
   await cp(join(root, 'media'), join(output, 'media'), { recursive: true });
+  await cp(join(root, 'loi-giai'), join(output, 'loi-giai'), { recursive: true });
   for (const lesson of lessons) {
     const folder = join(routes, lesson.id);
     await mkdir(folder, { recursive: true });
