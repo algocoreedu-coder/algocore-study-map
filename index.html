@@ -12,48 +12,48 @@
     button,summary,select{cursor:pointer}
     [hidden]{display:none!important}
     :focus-visible{outline:2px solid #007568;outline-offset:4px}
-    .wrap{width:min(1512px,100%);margin:auto;padding-inline:clamp(16px,4vw,64px)}
+    .wrap{width:min(2400px,100%);margin:auto;padding-inline:clamp(16px,2.4vw,48px)}
     .top{background:#fffefa;border-bottom:1px solid var(--line)}
-    .top .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
+    .top .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
     .brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-weight:750;font-size:17px;letter-spacing:-.035em;white-space:nowrap}
     .brand-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#113d36;color:#cefbde;font-size:16px}
     .top-label{padding-left:14px;border-left:1px solid var(--line);color:var(--muted);font-size:13px}
     .top select{margin-left:auto;min-width:0;max-width:48%;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 9px}
-    main.wrap{padding-top:clamp(26px,4vw,60px);padding-bottom:36px}
-    .intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:29px}
-    .eyebrow{margin:0 0 9px;color:var(--teal);font-size:12px;letter-spacing:.105em;font-weight:750;text-transform:uppercase}
-    h1{font:500 clamp(40px,5.1vw,76px)/1.09 var(--serif);letter-spacing:-.045em;margin:0;text-wrap:balance}
-    .description{margin:12px 0 0;color:var(--muted);font-size:clamp(14px,1.3vw,17px)}
+    main.wrap{padding-top:clamp(18px,2vw,32px);padding-bottom:32px}
+    .intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+    h1{font:500 clamp(30px,3.25vw,54px)/1.12 var(--serif);letter-spacing:-.04em;margin:0;text-wrap:balance}
+    .description{max-width:100ch;margin:8px 0 0;color:var(--muted);font-size:clamp(14px,1.2vw,17px)}
     .modes{flex:none;display:flex;gap:4px;padding:4px;background:#eaf0e8;border:1px solid #e1e7de;border-radius:11px}
     .modes button{border:0;background:transparent;font-size:13px;font-weight:650;padding:7px 12px;border-radius:7px;white-space:nowrap;min-height:36px}
     .modes button[aria-pressed="true"]{background:#fff;color:#125346;box-shadow:0 1px 3px #153e2d17}
-    .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(292px,325px);gap:18px;align-items:start}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(14px,1.4vw,24px);align-items:start}
     .board,.detail,.reading{min-width:0;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 6px 18px #20382b08}
-    .board{overflow:hidden}
-    .board-head,.board-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 20px;color:var(--muted);font-size:13px}
-    .board-head{border-bottom:1px solid var(--line);min-height:51px}
+    .board{position:sticky;top:16px;display:flex;flex-direction:column;max-height:calc(100svh - 32px);overflow:hidden}
+    .board-head,.detail-head{display:flex;align-items:center;min-height:52px;padding:9px 16px;border-bottom:1px solid var(--line)}
+    .board-head{flex:none;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
     .board-head h2{font-size:14px;color:var(--ink);margin:0;font-weight:720}
-    .board-foot{border-top:1px solid var(--line);min-height:51px}
-    .board-foot p{margin:0}
     .board-actions{display:flex;flex-wrap:wrap;gap:7px}
     .plain{background:white;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:650;white-space:nowrap}
     .plain:hover{background:#f2f7f1}
-    .map{position:relative;height:var(--map-height,500px);background:radial-gradient(circle at 50% 50%,#f7fcf5a0,transparent 55%),radial-gradient(#b9cbb6 0.85px,transparent 1px) 1px 1px/17px 17px,#fcfdf8}
+    .map-viewport{min-height:0;overflow:auto}
+    .map{position:relative;height:var(--map-height,360px);background:radial-gradient(circle at 50% 50%,#f7fcf5a0,transparent 55%),radial-gradient(#b9cbb6 0.85px,transparent 1px) 1px 1px/17px 17px,#fcfdf8}
     .connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
     .map button{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;text-align:center}
-    .map-root{z-index:2;width:clamp(102px,12.2vw,170px);min-height:112px;padding:12px 9px;border:1px solid #143d35;border-radius:21px;background:#113b34;color:#f6fff8;box-shadow:0 0 0 6px #dfeee2,0 9px 25px #183f3b35}
+    .map-root{z-index:2;width:min(20%,184px);min-height:84px;padding:10px 7px;border:1px solid #143d35;border-radius:16px;background:#113b34;color:#f6fff8;box-shadow:0 0 0 4px #dfeee2,0 9px 25px #183f3b35}
     .map-root:hover{background:#19483f}
     .map-root small{display:block;color:#b7e4ce;font-size:10px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
-    .map-root strong{display:block;margin-top:5px;font:500 clamp(17px,1.75vw,24px)/1.17 var(--serif);overflow-wrap:anywhere}
+    .map-root strong{display:block;margin-top:4px;font:500 clamp(16px,1.45vw,23px)/1.17 var(--serif);overflow-wrap:anywhere}
     .node{z-index:1;width:17%;min-height:42px;border:1px solid var(--edge);background:var(--tint);border-radius:10px;padding:5px 5px;color:var(--dark);font-size:clamp(11px,1.08vw,14px);font-weight:730;line-height:1.18;overflow-wrap:anywhere}
     .node::before{content:'';display:inline-block;width:7px;height:7px;margin-inline-end:5px;vertical-align:.1em;border-radius:50%;background:var(--accent)}
     .node:hover,.leaf:hover,.node[aria-current="true"],.leaf[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--edge)}
     .leaf{width:16%;min-height:34px;border:1px solid var(--edge);border-radius:8px;padding:4px 5px;background:#fff;color:var(--dark);font-size:clamp(10.5px,1vw,12.5px);font-weight:600;line-height:1.15;overflow-wrap:anywhere}
-    .detail{overflow:hidden;min-height:455px}
-    .detail-head{padding:19px 21px 15px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:680}
-    .detail-body{padding:23px 21px 25px}
+    .detail{overflow:hidden;scroll-margin-top:12px}
+    .detail-head{font-size:14px;font-weight:720}
+    .detail-body{padding:clamp(16px,1.7vw,28px);font-size:clamp(15px,1.14vw,17px);line-height:1.6;overflow-wrap:anywhere}
+    .detail .topic-body > :is(p,ul,pre,details){max-width:76ch}
     .branch-name{display:inline-block;margin:0 0 11px;padding:3px 8px;color:var(--dark,var(--teal));background:var(--tint,#e7f5eb);border-radius:6px;font-size:12px;font-weight:700}
     .detail h2,.reading h2{font:500 29px/1.16 var(--serif);letter-spacing:-.028em;margin:0 0 13px;text-wrap:balance}
+    .detail h2{scroll-margin-top:16px}
     .topic h3{font-size:16px;margin:0 0 9px}
     .topic p,.topic ul{margin:0 0 13px}
     .topic ul{padding-left:20px}
@@ -77,13 +77,17 @@
     .reading > section + section{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
     .reading .topic+.topic{margin-top:19px}
     .error{padding:20px;background:#fff0e9;border-radius:10px}
-    @media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr)}.detail{min-height:0}.map-root{width:clamp(116px,20vw,172px)}}
+    @media(max-width:1000px){
+      .workspace{grid-template-columns:minmax(0,1fr)}
+      .board{position:static;max-height:none}
+    }
     @media(max-width:640px){
-      .top .wrap{min-height:54px}.intro{align-items:start;flex-direction:column;gap:15px;margin-bottom:18px}
-      .board-head,.board-foot{padding-inline:12px}.board-foot{flex-wrap:wrap}
+      .top .wrap{min-height:54px}.intro{align-items:start;flex-direction:column;gap:14px}
+      .board-head,.detail-head{padding-inline:12px}
+      .board-actions button{padding-inline:7px}
       .map-root{width:min(49%,174px);min-height:76px}.map-root strong{font-size:clamp(18px,5.4vw,21px)}
       .node{width:42%;min-height:44px;font-size:12px}.leaf{display:none}
-      .detail-body,.detail-head{padding-inline:16px}.subtopics button,.modes button,.figure-actions .plain{min-height:44px}
+      .board-actions button,.subtopics button,.modes button,.figure-actions .plain{min-height:44px}
     }
   </style>
 </head>
@@ -95,7 +99,7 @@
   </div></header>
   <main class="wrap">
     <div class="intro">
-      <div><p class="eyebrow" id="lesson-number"></p><h1 id="title">Study Map</h1><p class="description" id="description"></p></div>
+      <div><h1 id="title">Study Map</h1><p class="description" id="description"></p></div>
       <div class="modes" aria-label="View mode" role="group">
         <button id="show-map" type="button" aria-pressed="true">Mind Map</button>
         <button id="show-reading" type="button" aria-pressed="false">Read Full Lesson</button>
@@ -104,15 +108,14 @@
     <p class="error" id="error" role="alert" hidden></p>
     <div id="workspace" class="workspace">
       <section class="board" aria-labelledby="map-heading">
-        <div class="board-head"><h2 id="map-heading">Lesson Map</h2><span id="branch-count"></span></div>
-        <div class="map" id="map"><canvas class="connections" aria-hidden="true"></canvas></div>
-        <div class="board-foot">
-          <p>Select a branch to review its content.</p>
+        <div class="board-head">
+          <h2 id="map-heading">Lesson Map</h2>
           <div class="board-actions">
             <button class="plain" id="copy-link" type="button" hidden>Copy Lesson Link</button>
             <button class="plain" id="reset" type="button">Back to Overview</button>
           </div>
         </div>
+        <div class="map-viewport"><div class="map" id="map"><canvas class="connections" aria-hidden="true"></canvas></div></div>
       </section>
       <aside class="detail" aria-label="Selected branch content">
         <div class="detail-head">Review Notes</div>
@@ -137,7 +140,7 @@
       ['#2a74a7','#b1d7ee','#e8f5ff','#20577d']
     ];
     const compact = matchMedia('(max-width: 640px)');
-    const compactPage = matchMedia('(max-width: 1120px)');
+    const stacked = matchMedia('(max-width: 1000px)');
     const published = JSON.parse(byId('lesson-data').textContent);
     let lesson;
     let root;
@@ -292,29 +295,28 @@
     function layout() {
       if (!root || !map.clientWidth) return;
       const isCompact = compact.matches;
-      const padding = 26;
-      const topicGap = 16;
-      const branchGap = isCompact ? 16 : 32;
+      const padding = 20;
+      const topicGap = 12;
+      const branchGap = isCompact ? 16 : 26;
       const rootHeight = root.getBoundingClientRect().height;
       const branchTop = isCompact ? padding + rootHeight + 24 : padding;
-      const midpoint = Math.ceil(nodes.length / 2);
-      const left = [];
-      const right = [];
+      const columns = [[], []];
+      const columnHeights = [0, 0];
 
-      // Measure wrapped labels before setting any positions.
+      // Balance the desktop columns by rendered height, including wrapped topic labels.
       for (const [index, item] of nodes.entries()) {
-        const goesLeft = isCompact ? index % 2 === 0 : index < midpoint;
-        const column = goesLeft ? left : right;
+        const shorterColumn = columnHeights[0] <= columnHeights[1] ? 0 : 1;
+        const columnIndex = isCompact ? index % 2 : shorterColumn;
+        const column = columns[columnIndex];
         const leafHeights = isCompact ? [] : item.leaves.map(leaf => leaf.getBoundingClientRect().height);
         const leavesHeight = stackHeight(leafHeights, topicGap);
         const height = Math.max(item.node.getBoundingClientRect().height, leavesHeight);
+        columnHeights[columnIndex] += height + (column.length ? branchGap : 0);
         column.push({item, leafHeights, leavesHeight, height});
       }
 
-      const columns = [left, right];
-      const columnHeights = columns.map(column => stackHeight(column.map(group => group.height), branchGap));
       const height = Math.ceil(Math.max(
-        isCompact ? 300 : 500,
+        isCompact ? 270 : 360,
         rootHeight + 2 * padding,
         branchTop + Math.max(...columnHeights) + padding
       ));
@@ -416,7 +418,8 @@
       draw();
       if (scroll) {
         title.focus({preventScroll:true});
-        if (compactPage.matches) title.scrollIntoView({block:'nearest'});
+        if (stacked.matches) detail.closest('aside').scrollIntoView({block:'start'});
+        else title.scrollIntoView({block:'nearest'});
       }
     }
 
@@ -445,14 +448,12 @@
     function openLesson(source) {
       lesson = parse(source.markdown);
       const number = lessonLabel(source.number);
-      byId('lesson-number').textContent = number;
       byId('title').textContent = lesson.title;
       byId('description').textContent = lesson.summary.filter(line => line.trim()).join(' ');
-      const branchCount = lesson.branches.length;
-      byId('branch-count').textContent = `${branchCount} ${branchCount === 1 ? 'branch' : 'branches'}`;
       document.title = `${lesson.title} · AlgoCore Study Map`;
       root = button('map-root',undefined,() => showSelection(null,null,true));
-      root.append(element('small','',number),element('strong','',lesson.title));
+      const mapTitle = lesson.title.replace(/^CNIT 17600 · Unit \d+ — /, '');
+      root.append(element('small','',number),element('strong','',mapTitle));
       map.replaceChildren(canvas,root);
       nodes = lesson.branches.map((branch,i) => {
         const node = button('node',branch.title,() => openBranch(i,true));
